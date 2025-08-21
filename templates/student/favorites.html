@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorite Rooms</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'light-blue': '#B6CDDB',
+                        'dark-blue': '#5EA3CA',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+        }
+        
+        .gradient-nav {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+        }
+        
+        .gradient-btn {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+            box-shadow: 0 4px 12px rgba(94, 163, 202, 0.25);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(94, 163, 202, 0.35);
+        }
+
+        /* Back button style */
+        .btn-back {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+            box-shadow: 0 2px 4px -1px rgba(94, 163, 202, 0.2);
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-back:hover {
+            background: linear-gradient(135deg, #A5BECF 0%, #4A92B8 100%);
+            box-shadow: 0 4px 6px -1px rgba(94, 163, 202, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(94, 163, 202, 0.15);
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        @media (max-width: 768px) {
+            .property-image {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .property-image {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen">
+    <!-- Header Section -->
+    <div class="gradient-nav shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center">
+                <div class="flex items-center space-x-2">
+                    <a href="/" class="flex items-center space-x-2">
+                        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="h-10 w-10 object-contain">
+
+                        <span class="font-display font-extrabold text-2xl gradient-text">RoomieJoin</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Back Button -->
+        <div class="mb-8">
+            <a href="{{ url_for('student_dashboard') }}" class="inline-flex items-center space-x-2 btn-back text-white px-4 py-2 rounded-lg font-medium hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                <span>Back to Dashboard</span>
+            </a>
+        </div>
+
+        <!-- Title Section -->
+        <div class="text-center mb-8 sm:mb-12">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                <span class="text-2xl mr-2">❤️</span>
+                My Favorite Rooms
+            </h1>
+            <p class="text-base sm:text-lg text-gray-600">Your curated collection of perfect living spaces</p>
+        </div>
+
+        <!-- Rooms Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {% if rooms %}
+                {% for room in rooms %}
+                <a href="{{ url_for('view_room', room_id=room.id) }}" class="block group">
+                    <div class="bg-white rounded-2xl card-hover border border-gray-100 overflow-hidden fade-in stagger-{{ loop.index }}">
+                        {% if room.image_url %}
+                            <div class="p-4 sm:p-6 pb-4">
+                                <img src="{{ room.image_url }}" alt="{{ room.title }}" class="property-image">
+                            </div>
+                        {% endif %}
+                        
+                        <div class="px-4 sm:px-6 pb-4 sm:pb-6">
+                            <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2 group-hover:text-dark-blue transition-colors">
+                                {{ room.title }}
+                            </h3>
+                            
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <svg class="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span class="text-sm">{{ room.city }}{% if room.area %}, {{ room.area }}{% endif %}</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xl sm:text-2xl font-bold text-dark-blue">PKR {{ room.rent_amount }}</span>
+                                <span class="text-xs sm:text-sm text-gray-500">per month</span>
+                            </div>
+                            
+                            <p class="text-gray-600 text-sm line-clamp-3 leading-relaxed mb-4">
+                                {{ room.description }}
+                            </p>
+                            
+                            <div class="pt-4 border-t border-gray-100">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-500">View Details</span>
+                                    <svg class="w-4 h-4 text-dark-blue group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            {% else %}
+                <div class="col-span-full">
+                    <div class="text-center py-12 sm:py-16">
+                        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 sm:p-12 max-w-md mx-auto">
+                            <div class="text-5xl sm:text-6xl mb-6">❤️</div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-4">No favorites yet</h3>
+                            <p class="text-gray-600 mb-6">Start exploring rooms and add your favorites to see them here!</p>
+                            <button class="gradient-btn text-white px-6 py-3 rounded-lg font-medium w-full sm:w-auto">
+                                🔍 Find Rooms
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+       
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 border-t border-gray-200 mt-16 sm:mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 gradient-btn rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">R</span>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">RoomieJoin</span>
+                </div>
+                <p class="text-gray-600 text-sm max-w-2xl mx-auto">
+                    Pakistan's most trusted platform for students. Connect with verified roommates, find budget-friendly rooms, and make lifelong friendships.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize fade-in animations
+        window.addEventListener('load', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => {
+                el.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>

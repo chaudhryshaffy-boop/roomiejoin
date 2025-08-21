@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Room Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .gradient-text {
+      background: linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%);
+    }
+    .navbar-gradient {
+      background: linear-gradient(135deg, #B6CDDB 15%, #5EA3CA 85%);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 6px -1px rgba(94, 163, 202, 0.1), 0 2px 4px -1px rgba(94, 163, 202, 0.06);
+    }
+    .button-shadow {
+      box-shadow: 0 4px 12px rgba(94, 163, 202, 0.3), 0 2px 8px rgba(94, 163, 202, 0.15);
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(182, 205, 219, 0.2);
+    }
+    .icon-bg-blue {
+      background: rgba(94, 163, 202, 0.1);
+      color: #5EA3CA;
+    }
+    .icon-bg-light-blue {
+      background: rgba(182, 205, 219, 0.15);
+      color: #5EA3CA;
+    }
+    .hover-transform {
+      transition: all 0.3s ease;
+    }
+    .hover-transform:hover {
+      transform: translateY(-2px);
+    }
+    @media (max-width: 768px) {
+      .mobile-padding {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .mobile-text-sm {
+        font-size: 0.9rem;
+      }
+      .mobile-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen">
+  <!-- Header Section -->
+  <div class="navbar-gradient shadow-lg">
+    <div class="max-w-7xl mx-auto mobile-padding px-4 py-3 md:py-4">
+      <div class="flex items-center">
+        <div class="flex items-center space-x-3">
+          <div class="mr-2">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="RoomieJoin Logo" class="w-8 h-8 md:w-10 md:h-10">
+          </div>
+          <span class="text-xl md:text-2xl font-bold text-white drop-shadow-md">RoomieJoin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Dashboard Button (Top Left) -->
+  <div class="max-w-7xl mx-auto mobile-padding px-4 py-3">
+    <a href="{{ url_for('owner_dashboard') }}" class="inline-flex items-center space-x-2 px-4 py-2 bg-white bg-opacity-90 hover:bg-opacity-100 text-gray-700 rounded-lg font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+      <span class="text-base">←</span>
+      <span class="text-sm md:text-base">Back to Dashboard</span>
+    </a>
+  </div>
+  
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto mobile-padding px-4 py-4 md:py-6">
+    <!-- Room Title -->
+    <div class="text-center mb-6 md:mb-8">
+      <h1 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 md:mb-3">
+        <span class="bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">{{ room.title }}</span>
+      </h1>
+      <p class="text-gray-600 text-sm md:text-base lg:text-lg">Your perfect room awaits</p>
+    </div>
+
+    <!-- Room Image -->
+    {% if room.image_url %}
+    <div class="mb-6 md:mb-8 flex justify-center">
+      <div class="relative w-full max-w-xl lg:max-w-2xl">
+        <img src="{{ room.image_url }}" alt="Room Image" class="rounded-xl md:rounded-2xl shadow-lg w-full h-64 md:h-80 lg:h-96 object-cover hover-transform">
+        <div class="absolute inset-0 rounded-xl md:rounded-2xl bg-gradient-to-t from-black/10 to-transparent"></div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Room Details Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5 mb-6 md:mb-8">
+      <!-- Basic Info Card -->
+      <div class="feature-card rounded-xl p-4 md:p-5 card-shadow hover-transform">
+        <div class="flex items-center mb-3 md:mb-4">
+          <div class="w-8 h-8 md:w-9 md:h-9 icon-bg-blue rounded-lg flex items-center justify-center mr-3">
+            <span class="text-sm md:text-base">📍</span>
+          </div>
+          <h3 class="text-base md:text-lg font-semibold text-gray-800">Location Details</h3>
+        </div>
+        <div class="space-y-2 md:space-y-3">
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="text-gray-600 text-sm">City:</span>
+            <span class="font-medium text-gray-800 text-sm">{{ room.city }}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="text-gray-600 text-sm">Area:</span>
+            <span class="font-medium text-gray-800 text-sm">{{ room.area or 'N/A' }}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="text-gray-600 text-sm">Address:</span>
+            <span class="font-medium text-gray-800 text-right text-sm break-words">{{ room.address or 'N/A' }}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="text-gray-600 text-sm">Nearest University:</span>
+            <span class="font-medium text-gray-800 text-right text-sm break-words">{{ institute or 'N/A' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room Info Card -->
+      <div class="feature-card rounded-xl p-4 md:p-5 card-shadow hover-transform">
+        <div class="flex items-center mb-3 md:mb-4">
+          <div class="w-8 h-8 md:w-9 md:h-9 icon-bg-light-blue rounded-lg flex items-center justify-center mr-3">
+            <span class="text-sm md:text-base">🏠</span>
+          </div>
+          <h3 class="text-base md:text-lg font-semibold text-gray-800">Room Information</h3>
+        </div>
+        <div class="space-y-2 md:space-y-3">
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="text-gray-600 text-sm">Gender Preference:</span>
+            <span class="font-medium text-gray-800 text-sm">{{ room.gender_preference|capitalize or 'N/A' }}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="text-gray-600 text-sm">Room Type:</span>
+            <span class="font-medium text-gray-800 text-sm">{{ room.room_type|capitalize or 'N/A' }}</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="text-gray-600 text-sm">Available:</span>
+            <span class="font-medium text-sm {{ 'text-green-600' if room.is_available else 'text-red-600' }}">
+              {{ 'Yes' if room.is_available else 'No' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rent Info Card -->
+      <div class="feature-card rounded-xl p-4 md:p-5 card-shadow hover-transform md:col-span-2 xl:col-span-1">
+        <div class="flex items-center mb-3 md:mb-4">
+          <div class="w-8 h-8 md:w-9 md:h-9 icon-bg-blue rounded-lg flex items-center justify-center mr-3">
+            <span class="text-sm md:text-base">💰</span>
+          </div>
+          <h3 class="text-base md:text-lg font-semibold text-gray-800">Pricing</h3>
+        </div>
+        <div class="text-center">
+          <div class="text-xl md:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent mb-2">
+            PKR {{ room.rent_amount }}
+          </div>
+          <p class="text-gray-600 text-sm">per month</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description Card -->
+    {% if room.description %}
+    <div class="feature-card rounded-2xl p-4 md:p-6 card-shadow mb-6 md:mb-8 hover-transform">
+      <div class="flex items-center mb-4">
+        <div class="w-8 h-8 md:w-10 md:h-10 icon-bg-light-blue rounded-lg flex items-center justify-center mr-3">
+          <span class="text-lg">📝</span>
+        </div>
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800">Description</h3>
+      </div>
+      <p class="text-gray-700 leading-relaxed mobile-text-sm">{{ room.description }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Facilities & Amenities -->
+    <div class="feature-card rounded-2xl p-4 md:p-6 card-shadow mb-6 md:mb-8 hover-transform">
+      <div class="flex items-center mb-4 md:mb-6">
+        <div class="w-8 h-8 md:w-10 md:h-10 icon-bg-blue rounded-lg flex items-center justify-center mr-3">
+          <span class="text-lg">✨</span>
+        </div>
+        <h3 class="text-lg md:text-xl font-semibold text-gray-800">Facilities & Amenities</h3>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+        {% for key, value in facilities.items() %}
+          {% if key != 'room_id' and value %}
+          <div class="flex items-center space-x-2 md:space-x-3 p-3 bg-white rounded-lg border border-gray-100 card-shadow hover-transform">
+            <div class="w-6 h-6 md:w-8 md:h-8 gradient-bg rounded-lg flex items-center justify-center flex-shrink-0">
+              <span class="text-white text-xs">✓</span>
+            </div>
+            <span class="text-gray-700 font-medium mobile-text-sm">{{ key.replace('_', ' ').title() }}</span>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    
+  <div class="bg-gray-50 mt-12 md:mt-16 border-t border-gray-200">
+    <div class="max-w-6xl mx-auto mobile-padding px-4 py-6 md:py-8">
+      <div class="text-center">
+        <div class="flex items-center justify-center space-x-2 mb-4">
+          <div class="mr-3">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="RoomieJoin Logo" class="w-8 h-8">
+          </div>
+          <span class="text-xl font-bold text-gray-800">RoomieJoin</span>
+        </div>
+        <p class="text-gray-600 mobile-text-sm max-w-2xl mx-auto">Pakistan's most trusted platform for students. Connect with verified roommates, find budget-friendly rooms, and make lifelong friendships.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

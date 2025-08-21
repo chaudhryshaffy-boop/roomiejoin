@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8b5cf6',
+                        secondary: '#a855f7',
+                        accent: '#ec4899',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 50%, #ec4899 100%);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.15);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .facility-badge {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .facility-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Header Section -->
+    <div class="relative py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                    🏠 Room Details
+                </h1>
+                <p class="text-purple-100 text-lg">
+                    Complete information about this room and its owner
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto px-4 pb-12">
+        <div class="glass-effect rounded-3xl p-8 md:p-12 shadow-2xl fade-in">
+            
+            <!-- Room Image -->
+            {% if room.image_url %}
+            <div class="text-center mb-10">
+                <img src="{{ room.image_url }}" alt="Room Image" 
+                     class="w-80 h-60 object-cover rounded-2xl mx-auto shadow-xl border-4 border-white/20 card-hover">
+            </div>
+            {% endif %}
+            
+            <!-- Room Information Grid -->
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <!-- Title -->
+                <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                    <div class="flex items-center mb-3">
+                        <div class="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
+                        <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Title</h3>
+                    </div>
+                    <p class="text-xl font-bold text-gray-800">{{ room.title or 'N/A' }}</p>
+                </div>
+                
+                <!-- City -->
+                <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                    <div class="flex items-center mb-3">
+                        <div class="w-3 h-3 bg-pink-500 rounded-full mr-3"></div>
+                        <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">City</h3>
+                    </div>
+                    <p class="text-xl font-bold text-gray-800">{{ room.city or 'N/A' }}</p>
+                </div>
+                
+                <!-- Area -->
+                <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                    <div class="flex items-center mb-3">
+                        <div class="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
+                        <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Area</h3>
+                    </div>
+                    <p class="text-xl font-bold text-gray-800">{{ room.area or 'N/A' }}</p>
+                </div>
+                
+                <!-- Rent -->
+                <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                    <div class="flex items-center mb-3">
+                        <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                        <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Rent</h3>
+                    </div>
+                    <div class="flex items-center">
+                        <p class="text-xl font-bold text-gray-800 mr-4">PKR {{ room.rent_amount or 'N/A' }}</p>
+                        {% if room.rent_amount %}
+                        <span class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold">
+                            PKR {{ room.rent_amount }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Created Date -->
+                <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                    <div class="flex items-center mb-3">
+                        <div class="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+                        <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Created At</h3>
+                    </div>
+                    <p class="text-xl font-bold text-gray-800">{{ room.created_at_dt.strftime('%B %d, %Y at %I:%M %p') if room.created_at_dt else 'N/A' }}</p>
+                </div>
+                
+                <!-- Status -->
+                <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                    <div class="flex items-center mb-3">
+                        <div class="w-3 h-3 bg-{{ 'red' if room.is_blocked else 'green' }}-500 rounded-full mr-3"></div>
+                        <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Status</h3>
+                    </div>
+                    <div class="flex items-center">
+                        <p class="text-xl font-bold text-gray-800 mr-4">{{ 'Blocked' if room.is_blocked else 'Active' }}</p>
+                        <span class="px-4 py-2 rounded-full text-sm font-bold {{ 'bg-red-100 text-red-800' if room.is_blocked else 'bg-green-100 text-green-800' }}">
+                            {{ 'Blocked' if room.is_blocked else 'Active' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Description -->
+            <div class="bg-white/60 rounded-2xl p-6 mb-12 card-hover">
+                <div class="flex items-center mb-4">
+                    <div class="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
+                    <h3 class="text-lg font-semibold text-gray-700 uppercase tracking-wide">Description</h3>
+                </div>
+                <p class="text-gray-800 text-lg leading-relaxed">{{ room.description or 'N/A' }}</p>
+            </div>
+
+            <!-- Owner Information Section -->
+            <div class="mb-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">👤 Owner Information</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Owner Name -->
+                    <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
+                            <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Name</h3>
+                        </div>
+                        <p class="text-xl font-bold text-gray-800">{{ owner.full_name or 'N/A' }}</p>
+                    </div>
+                    
+                    <!-- Owner Email -->
+                    <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="w-3 h-3 bg-pink-500 rounded-full mr-3"></div>
+                            <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Email</h3>
+                        </div>
+                        <p class="text-xl font-bold text-gray-800">{{ owner.email or 'N/A' }}</p>
+                    </div>
+                    
+                    <!-- Owner Phone -->
+                    <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+                            <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Phone</h3>
+                        </div>
+                        <p class="text-xl font-bold text-gray-800">{{ owner_profile.phone or 'N/A' }}</p>
+                    </div>
+                    
+                    <!-- Owner City -->
+                    <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                            <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">City</h3>
+                        </div>
+                        <p class="text-xl font-bold text-gray-800">{{ owner_profile.city or 'N/A' }}</p>
+                    </div>
+                    
+                    <!-- Owner CNIC -->
+                    <div class="bg-white/60 rounded-2xl p-6 card-hover">
+                        <div class="flex items-center mb-3">
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full mr-3"></div>
+                            <h3 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">CNIC</h3>
+                        </div>
+                        <p class="text-xl font-bold text-gray-800">{{ owner_profile.cnic or 'N/A' }}</p>
+                    </div>
+                </div>
+                
+                <!-- Owner Bio -->
+                <div class="bg-white/60 rounded-2xl p-6 mt-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
+                        <h3 class="text-lg font-semibold text-gray-700 uppercase tracking-wide">Bio</h3>
+                    </div>
+                    <p class="text-gray-800 text-lg leading-relaxed">{{ owner_profile.bio or 'N/A' }}</p>
+                </div>
+            </div>
+
+            <!-- Facilities Section -->
+            <div class="mb-12">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">🛠 Facilities</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+                </div>
+                
+                {% if facilities %}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {% for f in facilities %}
+                    <div class="facility-badge text-white rounded-xl px-6 py-4 text-center font-semibold shadow-lg">
+                        {{ f.facility_name }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-12">
+                    <div class="bg-gray-100 rounded-2xl p-8 inline-block">
+                        <p class="text-gray-600 text-lg font-medium">No facilities listed</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="text-center pt-8 border-t border-gray-200">
+                <a href="{{ url_for('admin.view_rooms') }}" 
+                   class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold rounded-full hover:from-purple-600 hover:to-pink-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Back to Rooms
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

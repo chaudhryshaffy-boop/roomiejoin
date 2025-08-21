@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Requests - RoomieConnect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%);
+    }
+    
+    .navbar-gradient {
+      background: linear-gradient(135deg, #5EA3CA 15%, #B6CDDB 85%);
+    }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(94, 163, 202, 0.15);
+    }
+    
+    .button-shadow {
+      box-shadow: 0 4px 12px rgba(94, 163, 202, 0.3), 0 2px 8px rgba(94, 163, 202, 0.15);
+    }
+    
+    .icon-bg-blue {
+      background: rgba(94, 163, 202, 0.1);
+      color: #5EA3CA;
+    }
+    
+    .icon-bg-light-blue {
+      background: rgba(182, 205, 219, 0.15);
+      color: #5EA3CA;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fade-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    .animate-delay-1 { animation-delay: 0.1s; }
+    .animate-delay-2 { animation-delay: 0.2s; }
+    .animate-delay-3 { animation-delay: 0.3s; }
+    .animate-delay-4 { animation-delay: 0.4s; }
+    .animate-delay-5 { animation-delay: 0.5s; }
+    
+    @media (max-width: 768px) {
+      .mobile-padding {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .mobile-text-sm {
+        font-size: 0.9rem;
+      }
+      .mobile-title {
+        font-size: 2rem;
+      }
+      .mobile-stat-text {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen">
+  <!-- Header -->
+  <header class="navbar-gradient relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/10"></div>
+    <div class="relative z-10 max-w-7xl mx-auto mobile-padding px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <!-- Back to Dashboard Button -->
+      <div class="mb-6">
+        <a href="{{ url_for('owner_dashboard') }}" class="inline-flex items-center space-x-2 px-4 py-2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50">
+          <span class="text-lg">←</span>
+          <span>Back to Dashboard</span>
+        </a>
+      </div>
+      
+      <div class="text-center">
+        <div class="flex items-center justify-center space-x-3 mb-4">
+          <div class="w-10 h-10 md:w-12 md:h-12 bg-white/20 rounded-full flex items-center justify-center">
+            <span class="text-xl md:text-2xl">📋</span>
+          </div>
+          <h1 class="mobile-title text-3xl md:text-4xl lg:text-5xl font-bold text-white">
+            Booking Requests
+          </h1>
+        </div>
+        <p class="text-white/90 text-base md:text-lg max-w-2xl mx-auto">
+          Manage your room booking requests efficiently
+        </p>
+      </div>
+      
+      <!-- Stats Bar -->
+      <div class="mt-8 md:mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto">
+        <div class="glass-effect rounded-2xl p-4 md:p-6 text-center">
+          <div class="mobile-stat-text text-2xl md:text-3xl font-bold text-white mb-2" id="totalRequests">0</div>
+          <div class="text-white/80 text-xs md:text-sm uppercase tracking-wider">Total Requests</div>
+        </div>
+        <div class="glass-effect rounded-2xl p-4 md:p-6 text-center">
+          <div class="mobile-stat-text text-2xl md:text-3xl font-bold text-white mb-2" id="pendingRequests">0</div>
+          <div class="text-white/80 text-xs md:text-sm uppercase tracking-wider">Pending</div>
+        </div>
+        <div class="glass-effect rounded-2xl p-4 md:p-6 text-center">
+          <div class="mobile-stat-text text-2xl md:text-3xl font-bold text-white mb-2" id="approvedRequests">0</div>
+          <div class="text-white/80 text-xs md:text-sm uppercase tracking-wider">Approved</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto mobile-padding px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <!-- Filters -->
+    <div class="mb-6 md:mb-8">
+      <div class="flex flex-wrap gap-3 md:gap-4 justify-center">
+        <button class="filter-button active px-4 md:px-6 py-2 md:py-3 rounded-full font-medium transition-all duration-300 border-2 text-sm md:text-base" style="border-color: #5EA3CA; color: #5EA3CA;" data-filter="all">
+          All Requests
+        </button>
+        <button class="filter-button px-4 md:px-6 py-2 md:py-3 rounded-full font-medium transition-all duration-300 border-2 text-sm md:text-base" style="border-color: #5EA3CA; color: #5EA3CA;" data-filter="pending">
+          Pending
+        </button>
+        <button class="filter-button px-4 md:px-6 py-2 md:py-3 rounded-full font-medium transition-all duration-300 border-2 text-sm md:text-base" style="border-color: #5EA3CA; color: #5EA3CA;" data-filter="approved">
+          Approved
+        </button>
+        <button class="filter-button px-4 md:px-6 py-2 md:py-3 rounded-full font-medium transition-all duration-300 border-2 text-sm md:text-base" style="border-color: #5EA3CA; color: #5EA3CA;" data-filter="rejected">
+          Rejected
+        </button>
+      </div>
+    </div>
+
+    <!-- Requests Grid -->
+    <div class="requests-grid space-y-4 md:space-y-6">
+      {% if requests %}
+        {% for req in requests %}
+          <div class="request-card bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden card-hover animate-fade-in animate-delay-{{ loop.index }}" data-status="{{ req.status.lower() }}">
+            <!-- Request Header -->
+            <div class="px-4 md:px-6 py-3 md:py-4 bg-gradient-to-r from-blue-50 to-cyan-50 border-b border-gray-200">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 md:w-10 md:h-10 icon-bg-blue rounded-full flex items-center justify-center">
+                    <span class="font-bold text-sm md:text-base">#{{ req.id or loop.index }}</span>
+                  </div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-semibold text-gray-800">Request #{{ req.id or loop.index }}</h3>
+                    <p class="text-xs md:text-sm text-gray-500">{{ req.created_at or "Today" }} • {{ req.created_time or "Just now" }}</p>
+                  </div>
+                </div>
+                <div class="status-badge px-3 md:px-4 py-1 md:py-2 rounded-full text-xs md:text-sm font-medium uppercase tracking-wider
+                  {% if req.status.lower() == 'pending' %}bg-yellow-100 text-yellow-800
+                  {% elif req.status.lower() == 'approved' %}bg-green-100 text-green-800
+                  {% elif req.status.lower() == 'rejected' %}bg-red-100 text-red-800
+                  {% endif %}">
+                  {{ req.status }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Request Details -->
+            <div class="p-4 md:p-6">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6">
+                <div class="space-y-4">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 md:w-10 md:h-10 icon-bg-blue rounded-lg flex items-center justify-center">
+                      <span class="text-sm md:text-base">🏠</span>
+                    </div>
+                    <div>
+                      <p class="text-xs md:text-sm text-gray-500 uppercase tracking-wider">Room ID</p>
+                      <p class="text-base md:text-lg font-semibold text-gray-800">{{ req.room_id }}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 md:w-10 md:h-10 icon-bg-light-blue rounded-lg flex items-center justify-center">
+                      <span class="text-sm md:text-base">👤</span>
+                    </div>
+                    <div>
+                      <p class="text-xs md:text-sm text-gray-500 uppercase tracking-wider">Student ID</p>
+                      <p class="text-base md:text-lg font-semibold text-gray-800">{{ req.student_id }}</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Message Section -->
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <div class="flex items-center space-x-2 mb-3">
+                    <span class="text-base" style="color: #5EA3CA;">💬</span>
+                    <h4 class="text-xs md:text-sm font-medium text-gray-700 uppercase tracking-wider">Message from Student</h4>
+                  </div>
+                  <div class="text-gray-600 italic mobile-text-sm">
+                    {% if req.message %}
+                      "{{ req.message }}"
+                    {% else %}
+                      <span class="text-gray-400">No message provided</span>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-end">
+                {% if req.status.lower() == 'pending' %}
+                  <form method="post" action="{{ url_for('owner_update_booking_status', booking_id=req.id, new_status='approved') }}" style="display:inline;">
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 md:px-6 py-2 md:py-3 bg-green-500 text-white rounded-full font-medium hover:bg-green-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 mobile-text-sm">
+                      <span>✅</span>
+                      <span>Approve</span>
+                    </button>
+                  </form>
+                  <form method="post" action="{{ url_for('owner_update_booking_status', booking_id=req.id, new_status='rejected') }}" style="display:inline;">
+                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 md:px-6 py-2 md:py-3 bg-red-500 text-white rounded-full font-medium hover:bg-red-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 mobile-text-sm">
+                      <span>❌</span>
+                      <span>Reject</span>
+                    </button>
+                  </form>
+                {% endif %}
+               <a href="/owner/room/{{ req.room_id }}" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 md:px-6 py-2 md:py-3 border-2 rounded-full font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 mobile-text-sm" style="border-color: #5EA3CA; color: #5EA3CA;">                  <span>👁️</span>
+                  <span>View Room</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="text-center py-12 md:py-16">
+          <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 md:p-12 max-w-lg mx-auto">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
+              <span class="text-3xl md:text-4xl text-gray-400">📋</span>
+            </div>
+            <h3 class="text-lg md:text-xl font-semibold text-gray-800 mb-2">No booking requests found</h3>
+            <p class="text-gray-500 mobile-text-sm">New booking requests will appear here when students submit them.</p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+
+  <script>
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const requestCards = document.querySelectorAll('.request-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => {
+          btn.classList.remove('active');
+          btn.style.backgroundColor = '';
+          btn.style.color = '#5EA3CA';
+        });
+        
+        // Add active class to clicked button
+        button.classList.add('active');
+        button.style.background = 'linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%)';
+        button.style.color = 'white';
+
+        const filter = button.dataset.filter;
+        
+        requestCards.forEach(card => {
+          if (filter === 'all' || card.dataset.status === filter) {
+            card.style.display = 'block';
+            card.classList.add('animate-fade-in');
+          } else {
+            card.style.display = 'none';
+            card.classList.remove('animate-fade-in');
+          }
+        });
+
+        updateStats();
+      });
+    });
+
+    // Update statistics
+    function updateStats() {
+      const visibleCards = document.querySelectorAll('.request-card[style*="display: block"], .request-card:not([style*="display: none"])');
+      const totalRequests = visibleCards.length;
+      const pendingRequests = document.querySelectorAll('.request-card[data-status="pending"]:not([style*="display: none"])').length;
+      const approvedRequests = document.querySelectorAll('.request-card[data-status="approved"]:not([style*="display: none"])').length;
+
+      document.getElementById('totalRequests').textContent = totalRequests;
+      document.getElementById('pendingRequests').textContent = pendingRequests;
+      document.getElementById('approvedRequests').textContent = approvedRequests;
+    }
+
+    // Update status function (placeholder for demonstration)
+    function updateStatus(requestId, newStatus) {
+      // This would typically send a request to your server
+      alert(`Request ${requestId} ${newStatus}! This would update the database.`);
+      
+      // For demonstration, update the UI
+      const card = document.querySelector(`[data-status]`);
+      if (card) {
+        const statusBadge = card.querySelector('.status-badge');
+        statusBadge.textContent = newStatus.toUpperCase();
+        
+        // Update status badge classes
+        statusBadge.className = 'status-badge px-3 md:px-4 py-1 md:py-2 rounded-full text-xs md:text-sm font-medium uppercase tracking-wider';
+        if (newStatus === 'pending') {
+          statusBadge.classList.add('bg-yellow-100', 'text-yellow-800');
+        } else if (newStatus === 'approved') {
+          statusBadge.classList.add('bg-green-100', 'text-green-800');
+        } else if (newStatus === 'rejected') {
+          statusBadge.classList.add('bg-red-100', 'text-red-800');
+        }
+        
+        card.dataset.status = newStatus;
+        
+        // Hide action buttons if not pending
+        if (newStatus !== 'pending') {
+          const actionButtons = card.querySelectorAll('.btn-approve, .btn-reject');
+          actionButtons.forEach(btn => btn.style.display = 'none');
+        }
+        
+        updateStats();
+      }
+    }
+
+    // Initialize stats on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStats();
+      
+      // Set initial active state for filter buttons
+      const activeButton = document.querySelector('.filter-button.active');
+      if (activeButton) {
+        activeButton.style.background = 'linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%)';
+        activeButton.style.color = 'white';
+      }
+
+      // Add hover effects to filter buttons
+      filterButtons.forEach(button => {
+        if (!button.classList.contains('active')) {
+          button.addEventListener('mouseenter', () => {
+            if (!button.classList.contains('active')) {
+              button.style.background = 'linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%)';
+              button.style.color = 'white';
+            }
+          });
+          
+          button.addEventListener('mouseleave', () => {
+            if (!button.classList.contains('active')) {
+              button.style.backgroundColor = '';
+              button.style.color = '#5EA3CA';
+            }
+          });
+        }
+      });
+    });
+
+    // Add entrance animation to cards
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.request-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#6366f1',
+                        'primary-light': '#a5b4fc',
+                        'purple-custom': '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+        
+        .stats-gradient {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            transition: transform 0.3s ease;
+        }
+        
+        .city-badge {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+        
+        .city-karachi {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .city-lahore {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .city-islamabad {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .city-rawalpindi {
+            background: #fed7aa;
+            color: #c2410c;
+        }
+
+        .city-faisalabad {
+            background: #fce7f3;
+            color: #be185d;
+        }
+        
+        .table-row:hover {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            transition: background 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header Section -->
+    <div class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Room Management</h1>
+                    <p class="mt-2 text-gray-600">Manage and view all your listed rooms</p>
+                </div>
+                <button class="gradient-bg text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-all duration-300 hover-lift shadow-lg">
+                    + Add New Room
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="stats-gradient p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-primary mb-2">{{ rooms|length }}</div>
+                    <div class="text-sm text-gray-600 uppercase tracking-wide font-medium">Total Rooms</div>
+                </div>
+            </div>
+            <div class="stats-gradient p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-green-600 mb-2">{{ rooms|selectattr('is_available')|list|length or '0' }}</div>
+                    <div class="text-sm text-gray-600 uppercase tracking-wide font-medium">Available</div>
+                </div>
+            </div>
+            <div class="stats-gradient p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">{{ rooms|map(attribute='rent_amount')|sum or '0' }}</div>
+                    <div class="text-sm text-gray-600 uppercase tracking-wide font-medium">Total Rent Value</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Room Table -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            {% if rooms %}
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50 border-b border-gray-200">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Room Title</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Monthly Rent</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">City</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        {% for r in rooms %}
+                        <tr class="table-row">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-semibold text-gray-900">{{ r.title }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-lg font-bold text-green-600">
+                                    <span class="text-xs text-gray-500 font-normal">Rs.</span> {{ r.rent_amount }}
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="city-badge city-{{ r.city.lower() }}">
+                                    {{ r.city }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap flex gap-2">
+                                <a href="{{ url_for('admin.view_room_details', room_id=r.id) }}" 
+                                   class="inline-flex items-center px-4 py-2 border border-primary text-primary text-sm font-medium rounded-lg hover:bg-primary hover:text-white transition-all duration-200 hover-lift">
+                                    View Details
+                                </a>
+                                
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <!-- Empty State -->
+            <div class="text-center py-16">
+                <div class="max-w-sm mx-auto">
+                    <div class="mb-6">
+                        <svg class="mx-auto h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">No Rooms Found</h3>
+                    <p class="text-gray-600 mb-6">There are no rooms available at the moment. Get started by adding your first room.</p>
+                    <button class="gradient-bg text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-all duration-300 hover-lift shadow-lg">
+                        Add First Room
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

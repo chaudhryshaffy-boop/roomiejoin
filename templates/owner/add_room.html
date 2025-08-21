@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Room Listing - RoomieConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: white;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+        }
+        
+        .gradient-button {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+            box-shadow: 0 4px 12px rgba(94, 163, 202, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-button:hover {
+            box-shadow: 0 6px 16px rgba(94, 163, 202, 0.4);
+            transform: translateY(-1px);
+        }
+        
+        .nav-gradient {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+            box-shadow: 0 2px 10px rgba(94, 163, 202, 0.15);
+        }
+        
+        .back-button {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+            box-shadow: 0 2px 8px rgba(94, 163, 202, 0.25);
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            box-shadow: 0 4px 12px rgba(94, 163, 202, 0.35);
+            transform: translateY(-1px);
+        }
+        
+        .header-card {
+            background: white;
+            box-shadow: 0 4px 20px rgba(94, 163, 202, 0.08);
+            border: 1px solid rgba(182, 205, 219, 0.2);
+        }
+        
+        .form-card {
+            background: white;
+            box-shadow: 0 8px 32px rgba(94, 163, 202, 0.12);
+            border: 1px solid rgba(182, 205, 219, 0.2);
+        }
+        
+        .facility-item {
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .facility-item:hover {
+            border-color: #B6CDDB;
+            box-shadow: 0 4px 12px rgba(182, 205, 219, 0.2);
+        }
+        
+        .facility-item:has(input[type="checkbox"]:checked) {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+            border-color: #5EA3CA;
+            color: white;
+            box-shadow: 0 4px 16px rgba(94, 163, 202, 0.3);
+        }
+        
+        .facility-item:has(input[type="checkbox"]:checked) label {
+            color: white;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .price-input {
+            position: relative;
+        }
+        
+        .price-input::before {
+            content: "PKR";
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF;
+            font-size: 14px;
+            font-weight: 500;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .price-input input {
+            padding-left: 60px;
+        }
+        
+        .form-input {
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+        
+        .form-input:focus {
+            border-color: #5EA3CA;
+            outline: none;
+            box-shadow: 0 4px 12px rgba(94, 163, 202, 0.15);
+        }
+        
+        .form-input:hover {
+            border-color: #B6CDDB;
+        }
+        
+        .form-input.error {
+            border-color: #EF4444;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+        }
+        
+        .form-input.success {
+            border-color: #10B981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        
+        .file-upload-area {
+            border: 2px dashed #B6CDDB;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(182, 205, 219, 0.02) 0%, rgba(94, 163, 202, 0.02) 100%);
+        }
+        
+        .file-upload-area:hover {
+            border-color: #5EA3CA;
+            background: linear-gradient(135deg, rgba(182, 205, 219, 0.05) 0%, rgba(94, 163, 202, 0.05) 100%);
+        }
+        
+        .upload-icon-bg {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+            box-shadow: 0 3px 8px rgba(94, 163, 202, 0.25);
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="nav-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="mr-3">
+                            <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                                <span class="text-lg font-bold section-title">R</span>
+                            </div>
+                        </div>
+                        <span class="text-white text-xl font-bold">RoomieConnect</span>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-white font-medium">Add New Listing</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="py-8">
+        <!-- Back to Dashboard Button -->
+        <div class="max-w-4xl mx-auto px-4 mb-6">
+            <a href="#" class="back-button inline-flex items-center space-x-2 px-6 py-3 text-white rounded-full font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2">
+                <span class="text-lg">←</span>
+                <span>Back to Dashboard</span>
+            </a>
+        </div>
+
+        <!-- Header -->
+        <div class="max-w-4xl mx-auto px-4 mb-8">
+            <div class="header-card rounded-2xl p-8 text-center">
+                <h1 class="text-4xl font-bold text-gray-900 mb-3">
+                    List Your 
+                    <span class="section-title">
+                        Perfect Room
+                    </span>
+                </h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Connect with verified students and find your ideal roommate. Fill out the form below to start your journey.
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="form-card rounded-2xl p-8 lg:p-12">
+                <form method="POST" enctype="multipart/form-data" class="space-y-8">
+                    <!-- Room Title -->
+                    <div class="space-y-3">
+                        <label for="title" class="block text-lg font-semibold text-gray-800">Room Title</label>
+                        <input type="text" id="title" name="title" required 
+                               placeholder="e.g., Cozy single room near campus"
+                               class="form-input w-full" />
+                    </div>
+
+                    <!-- Location Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <label for="location" class="block text-lg font-semibold text-gray-800">City</label>
+                            <select id="location" name="location" required class="form-input w-full">
+                                <option value="">Select a City</option>
+                                {% for city in cities %}
+                                    <option value="{{ city['name'] }}">{{ city['name'] }}</option>
+                                {% endfor %}
+                            </select>
+
+                        </div>
+
+                        <div class="space-y-3">
+                            <label for="area" class="block text-lg font-semibold text-gray-800">Area</label>
+                            <input type="text" id="area" name="area" 
+                                   placeholder="e.g., DHA Phase 4"
+                                   class="form-input w-full" />
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="space-y-3">
+                        <label for="address" class="block text-lg font-semibold text-gray-800">Complete Address</label>
+                        <input type="text" id="address" name="address" 
+                               placeholder="Street address, building number, landmarks"
+                               class="form-input w-full" />
+                    </div>
+
+                    <!-- Dropdowns Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="space-y-3">
+                            <label for="gender_preference" class="block text-lg font-semibold text-gray-800">Gender Preference</label>
+                            <select id="gender_preference" name="gender_preference" class="form-input w-full">
+                                <option value="">No preference</option>
+                                <option value="male">Male only</option>
+                                <option value="female">Female only</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+                        <div class="space-y-3">
+                            <label for="room_type" class="block text-lg font-semibold text-gray-800">Room Type</label>
+                            <select name="room_type" id="room_type" onchange="toggleCapacity()" required class="form-input w-full">
+                                <option value="">Select Room Type</option>
+                                <option value="single">Single</option>
+                                <option value="shared">Shared</option>
+                                <option value="studio">Studio</option>
+                            </select>
+                        </div>
+                        <div class="space-y-3">
+                            <label for="nearest_university" class="block text-lg font-semibold text-gray-800">Nearest University</label>
+                            <select name="institute_id" required class="form-input w-full">
+                                <option value="">Select Institute</option>
+                                {% for institute in institutes %}
+                                    <option value="{{ institute.id }}">{{ institute.name }}</option>
+                                {% endfor %}
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Capacity -->
+                    <div id="capacityField" style="display: none;" class="space-y-3">
+                        <label for="capacity" class="block text-lg font-semibold text-gray-800">Room Capacity</label>
+                        <input type="number" name="capacity" id="capacity" min="1" value="2" 
+                               placeholder="Number of people"
+                               class="form-input w-full" />
+                    </div>
+
+                    <!-- Price -->
+                    <div class="space-y-3">
+                        <label for="price" class="block text-lg font-semibold text-gray-800">Monthly Rent</label>
+                        <div class="price-input">
+                            <input type="number" id="price" name="price" required 
+                                   placeholder="25000"
+                                   class="form-input w-full" />
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="space-y-3">
+                        <label for="description" class="block text-lg font-semibold text-gray-800">Description</label>
+                        <textarea id="description" name="description" rows="5"
+                                  placeholder="Describe your room, nearby facilities, house rules, and what makes it special..."
+                                  class="form-input w-full resize-none"></textarea>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="space-y-3">
+                        <label for="image" class="block text-lg font-semibold text-gray-800">Room Photo</label>
+                        <div class="file-input-container">
+                            <input type="file" id="image" name="image" accept="image/*" class="hidden" />
+                            <label for="image" class="file-upload-area flex items-center justify-center w-full px-6 py-8 cursor-pointer">
+                                <div class="text-center">
+                                    <div class="upload-icon-bg w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center">
+                                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-gray-700 font-semibold text-lg">Choose Room Photo</span>
+                                    <p class="text-sm text-gray-500 mt-2">Upload one clear photo (JPG, PNG)</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Facilities -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold section-title">Facilities & Amenities</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                            <div class="facility-item">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="wifi" name="wifi" class="w-5 h-5 rounded">
+                                    <label for="wifi" class="text-sm font-semibold text-gray-700 cursor-pointer">WiFi</label>
+                                </div>
+                            </div>
+                            <div class="facility-item">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="ac" name="ac" class="w-5 h-5 rounded">
+                                    <label for="ac" class="text-sm font-semibold text-gray-700 cursor-pointer">AC</label>
+                                </div>
+                            </div>
+                            <div class="facility-item">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="heater" name="heater" class="w-5 h-5 rounded">
+                                    <label for="heater" class="text-sm font-semibold text-gray-700 cursor-pointer">Heater</label>
+                                </div>
+                            </div>
+                            <div class="facility-item">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="laundry" name="laundry" class="w-5 h-5 rounded">
+                                    <label for="laundry" class="text-sm font-semibold text-gray-700 cursor-pointer">Laundry</label>
+                                </div>
+                            </div>
+                            <div class="facility-item">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="parking" name="parking" class="w-5 h-5 rounded">
+                                    <label for="parking" class="text-sm font-semibold text-gray-700 cursor-pointer">Parking</label>
+                                </div>
+                            </div>
+                            <div class="facility-item">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="kitchen_access" name="kitchen_access" class="w-5 h-5 rounded">
+                                    <label for="kitchen_access" class="text-sm font-semibold text-gray-700 cursor-pointer">Kitchen</label>
+                                </div>
+                            </div>
+                            <div class="facility-item">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="furnished" name="furnished" class="w-5 h-5 rounded">
+                                    <label for="furnished" class="text-sm font-semibold text-gray-700 cursor-pointer">Furnished</label>
+                                </div>
+                            </div>
+                            <div class="facility-item">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" id="security" name="security" class="w-5 h-5 rounded">
+                                    <label for="security" class="text-sm font-semibold text-gray-700 cursor-pointer">Security</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-6">
+                        <button type="submit" class="gradient-button w-full text-white py-4 px-8 rounded-xl font-bold text-lg">
+                            🏠 Add Room Listing
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Capacity toggle function
+        function toggleCapacity() {
+            const type = document.getElementById('room_type').value;
+            const capacityField = document.getElementById('capacityField');
+            if (type === 'shared' || type === 'studio') {
+                capacityField.style.display = 'block';
+            } else {
+                capacityField.style.display = 'none';
+                document.getElementById('capacity').value = 1;  // default for single
+            }
+        }
+
+        // Auto-run on page load (in case of edit form)
+        window.onload = function() {
+            toggleCapacity();
+        };
+
+        // File input label change
+        const fileInput = document.getElementById('image');
+        const fileLabel = document.querySelector('label[for="image"]');
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                fileLabel.innerHTML = `
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-green-500 rounded-full flex items-center justify-center" style="box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <span class="text-green-600 font-semibold text-lg">✓ ${this.files[0].name}</span>
+                        <p class="text-sm text-gray-500 mt-2">File selected successfully</p>
+                    </div>
+                `;
+                fileLabel.classList.add('border-green-500', 'bg-green-50');
+                fileLabel.classList.remove('file-upload-area');
+            } else {
+                fileLabel.innerHTML = `
+                    <div class="text-center">
+                        <div class="upload-icon-bg w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </div>
+                        <span class="text-gray-700 font-semibold text-lg">Choose Room Photo</span>
+                        <p class="text-sm text-gray-500 mt-2">Upload one clear photo (JPG, PNG)</p>
+                    </div>
+                `;
+                fileLabel.classList.remove('border-green-500', 'bg-green-50');
+                fileLabel.classList.add('file-upload-area');
+            }
+        });
+
+        // Form submission handling
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(e) {
+            const btn = document.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading mr-2"></span>Adding Room...';
+        });
+
+        // Facility item click toggle
+        document.querySelectorAll('.facility-item').forEach(item => {
+            item.addEventListener('click', e => {
+                if (e.target.tagName !== 'INPUT') {
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                }
+            });
+        });
+
+        // Form validation feedback
+        const inputs = document.querySelectorAll('input[required], select[required]');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value.trim() === '') {
+                    this.classList.add('error');
+                    this.classList.remove('success');
+                } else {
+                    this.classList.add('success');
+                    this.classList.remove('error');
+                }
+            });
+
+            input.addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.classList.remove('error', 'success');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

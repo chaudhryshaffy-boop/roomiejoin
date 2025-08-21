@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Owner Profile - RoomieConnect</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 100vh;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .input-focus:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .progress-gradient {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+
+    .file-upload-hover:hover {
+      border-color: #667eea;
+      background: rgba(102, 126, 234, 0.05);
+    }
+
+    .char-counter-warning {
+      color: #ef4444;
+    }
+
+    .loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .loading button {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .icon-primary {
+      color: #667eea;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .container-padding {
+        padding: 1.5rem;
+      }
+      
+      .form-container {
+        margin: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-5">
+  <div class="w-full max-w-2xl">
+    <!-- Header Section -->
+    <div class="text-center mb-8">
+      <div class="flex items-center justify-center mb-4">
+        <i class="fas fa-home text-4xl text-purple-600 mr-3"></i>
+        <h1 class="text-4xl font-bold text-gray-800">RoomieConnect</h1>
+      </div>
+      <p class="text-gray-600 text-lg">Your trusted room finding platform</p>
+    </div>
+
+    <!-- Main Form Container -->
+    <div class="form-container rounded-3xl shadow-2xl container-padding" style="padding: 2.5rem;">
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-gray-200 rounded-full mb-8 overflow-hidden">
+        <div class="progress-gradient h-full rounded-full transition-all duration-500" style="width: 75%;"></div>
+      </div>
+
+      <!-- Form Title -->
+      <h2 class="text-center text-3xl font-bold text-gray-800 mb-8">Complete Your Owner Profile</h2>
+      
+      <form method="POST" enctype="multipart/form-data" id="ownerProfileForm" class="space-y-6">
+        <input type="hidden" name="user_id" value="{{ user_id }}">
+        
+        <!-- Phone Number Field -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-700">
+            Phone Number <span class="text-red-500 ml-1">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <i class="fas fa-phone icon-primary"></i>
+            </div>
+            <input 
+              type="text" 
+              name="phone" 
+              placeholder="03XX-XXXXXXX" 
+              required
+              class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl text-lg input-focus transition-all duration-300 bg-gray-50 focus:bg-white"
+            >
+          </div>
+          <p class="text-sm text-gray-500 mt-1">Enter your active phone number for verification</p>
+        </div>
+
+        <!-- CNIC Field -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-700">
+            CNIC Number <span class="text-red-500 ml-1">*</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <i class="fas fa-id-card icon-primary"></i>
+            </div>
+            <input 
+              type="text" 
+              name="cnic" 
+              placeholder="12345-1234567-1" 
+              required
+              class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl text-lg input-focus transition-all duration-300 bg-gray-50 focus:bg-white"
+            >
+          </div>
+          <p class="text-sm text-gray-500 mt-1">Enter your 13-digit CNIC number with dashes</p>
+        </div>
+
+        <!-- Bio Field -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-700">Short Bio</label>
+          <textarea 
+            name="bio" 
+            rows="4" 
+            placeholder="Write something about yourself as a property owner..." 
+            maxlength="500"
+            class="w-full px-4 py-4 border-2 border-gray-200 rounded-xl text-lg input-focus transition-all duration-300 bg-gray-50 focus:bg-white resize-vertical min-h-32"
+          ></textarea>
+          <div class="flex justify-between items-center">
+            <p class="text-sm text-gray-500">Tell potential tenants about your properties and yourself</p>
+            <div class="text-sm text-gray-500">
+              <span id="charCount">0</span>/500 characters
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Picture Upload -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-700">
+            Profile Picture <span class="text-red-500 ml-1">*</span>
+          </label>
+          <div class="relative">
+            <input 
+              type="file" 
+              name="profile_picture" 
+              accept="image/*" 
+              required 
+              id="profilePicture"
+              class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+            >
+            <div class="border-2 border-dashed border-purple-300 rounded-xl p-8 text-center file-upload-hover transition-all duration-300 bg-gray-50 hover:bg-purple-50">
+              <div class="file-upload-content">
+                <i class="fas fa-cloud-upload-alt text-4xl icon-primary mb-4"></i>
+                <p class="text-gray-600 font-medium">Click to upload your profile picture</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 mt-1">Upload a clear photo of yourself (JPG, PNG, max 5MB)</p>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-6">
+          <button 
+            type="submit" 
+            id="submitBtn"
+            class="w-full py-4 px-6 btn-primary text-white font-semibold rounded-xl text-lg shadow-lg hover:shadow-xl transform transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-purple-200"
+          >
+            <i class="fas fa-check mr-2"></i>
+            Complete Profile
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Character counter for bio
+    const bioTextarea = document.querySelector('textarea[name="bio"]');
+    const charCount = document.getElementById('charCount');
+    
+    bioTextarea.addEventListener('input', function() {
+      const count = this.value.length;
+      charCount.textContent = count;
+      
+      if (count > 450) {
+        charCount.classList.add('char-counter-warning');
+      } else {
+        charCount.classList.remove('char-counter-warning');
+      }
+    });
+
+    // File upload preview
+    const fileInput = document.getElementById('profilePicture');
+    const fileUploadContent = document.querySelector('.file-upload-content');
+    
+    fileInput.addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        const fileName = this.files[0].name;
+        fileUploadContent.innerHTML = `
+          <i class="fas fa-check-circle text-4xl text-green-500 mb-4"></i>
+          <p class="text-gray-600 font-medium">${fileName}</p>
+        `;
+      }
+    });
+
+    // Form validation and submission
+    document.getElementById('ownerProfileForm').addEventListener('submit', function(e) {
+      const submitBtn = document.getElementById('submitBtn');
+      const formContainer = document.querySelector('.form-container');
+      
+      // Add loading state
+      formContainer.classList.add('loading');
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating Profile...';
+      
+      // Basic validation
+      const phone = document.querySelector('input[name="phone"]').value;
+      const cnic = document.querySelector('input[name="cnic"]').value;
+      
+      // Phone validation
+      const phonePattern = /^03\d{2}-\d{7}$/;
+      if (!phonePattern.test(phone)) {
+        e.preventDefault();
+        alert('Please enter a valid phone number in format: 03XX-XXXXXXX');
+        formContainer.classList.remove('loading');
+        submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Complete Profile';
+        return;
+      }
+      
+      // CNIC validation
+      const cnicPattern = /^\d{5}-\d{7}-\d{1}$/;
+      if (!cnicPattern.test(cnic)) {
+        e.preventDefault();
+        alert('Please enter a valid CNIC number in format: 12345-1234567-1');
+        formContainer.classList.remove('loading');
+        submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Complete Profile';
+        return;
+      }
+    });
+
+    // Auto-format phone number
+    document.querySelector('input[name="phone"]').addEventListener('input', function() {
+      let value = this.value.replace(/\D/g, '');
+      if (value.length >= 4) {
+        value = value.substring(0, 4) + '-' + value.substring(4, 11);
+      }
+      this.value = value;
+    });
+
+    // Auto-format CNIC
+    document.querySelector('input[name="cnic"]').addEventListener('input', function() {
+      let value = this.value.replace(/\D/g, '');
+      if (value.length >= 5) {
+        value = value.substring(0, 5) + '-' + value.substring(5, 13);
+        if (value.length >= 13) {
+          value = value.substring(0, 13) + '-' + value.substring(13, 14);
+        }
+      }
+      this.value = value;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ room.title }} - Details</title>
+  <link rel="stylesheet" href="https://cdn.tailwindcss.com" />
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .btn-gradient {
+      background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .btn-gradient:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    .nav-gradient {
+      background: linear-gradient(90deg, #B6CDDB 0%, #5EA3CA 50%, #B6CDDB 100%);
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen">
+  <!-- Navigation Bar -->
+  <nav class="nav-gradient p-4 mb-8 shadow-md">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex justify-between items-center">
+        <h2 class="text-white text-xl font-bold">Room Details</h2>
+        <a href="/" class="text-white hover:text-gray-100 transition-colors">← Back to Listings</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="max-w-6xl mx-auto px-6">
+    <h1 class="text-3xl font-bold mb-6 gradient-text">{{ room.title }}</h1>
+    
+    <div class="bg-white rounded-lg overflow-hidden mb-6">
+      <img src="{{ room.image_url }}" class="w-full max-w-3xl rounded-lg shadow-lg">
+    </div>
+    
+    <div class="bg-gray-50 rounded-lg p-6 mb-6 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <p class="mb-3 text-gray-700">
+            <strong class="text-gray-900">Owner:</strong> 
+            <span class="ml-2">{{ owner.full_name }}</span>
+          </p>
+          <p class="text-gray-700">
+            <strong class="text-gray-900">Rent:</strong> 
+            <span class="ml-2 text-2xl font-semibold gradient-text">PKR {{ room.rent_amount }}</span>
+          </p>
+        </div>
+        <div>
+          <p class="text-gray-700">
+            <strong class="text-gray-900 block mb-2">Description:</strong> 
+            <span class="text-gray-600 leading-relaxed">{{ room.description }}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap gap-4 mt-8 mb-12">
+      {% if logged_in %}
+        <a href="{{ url_for('send_message', room_id=room.id) }}" 
+           class="px-6 py-3 btn-gradient text-white rounded-lg font-medium flex items-center gap-2 hover:opacity-90">
+          <span class="text-lg">💬</span> Message Owner
+        </a>
+        <a href="{{ url_for('book_appointment', room_id=room.id) }}" 
+           class="px-6 py-3 btn-gradient text-white rounded-lg font-medium flex items-center gap-2 hover:opacity-90">
+          <span class="text-lg">📅</span> Book Appointment
+        </a>
+        <a href="{{ url_for('write_review', room_id=room.id) }}" 
+           class="px-6 py-3 btn-gradient text-white rounded-lg font-medium flex items-center gap-2 hover:opacity-90">
+          <span class="text-lg">⭐</span> Write Review
+        </a>
+      {% else %}
+        <a href="{{ url_for('signup') }}" 
+           class="px-6 py-3 btn-gradient text-white rounded-lg font-medium flex items-center gap-2 hover:opacity-90">
+          <span class="text-lg">💬</span> Message Owner <span class="text-sm">(Login Required)</span>
+        </a>
+        <a href="{{ url_for('signup') }}" 
+           class="px-6 py-3 btn-gradient text-white rounded-lg font-medium flex items-center gap-2 hover:opacity-90">
+          <span class="text-lg">📅</span> Book Appointment <span class="text-sm">(Login Required)</span>
+        </a>
+        <a href="{{ url_for('signup') }}" 
+           class="px-6 py-3 btn-gradient text-white rounded-lg font-medium flex items-center gap-2 hover:opacity-90">
+          <span class="text-lg">⭐</span> Write Review <span class="text-sm">(Login Required)</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

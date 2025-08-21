@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Messages - RoomieConnect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *{font-family:system-ui,sans-serif}
+    .navbar-gradient{background:linear-gradient(135deg,#B6CDDB,#5EA3CA)}
+    .button-gradient{background:linear-gradient(135deg,#B6CDDB,#5EA3CA);box-shadow:0 4px 6px -1px rgba(94,163,202,.2)}
+    .button-gradient:hover{background:linear-gradient(135deg,#A3BED1,#4A92B8);transform:translateY(-1px)}
+    .chat-item{transition:all .3s;border-left:4px solid transparent}
+    .chat-item:hover{border-left-color:#5EA3CA;transform:translateX(4px)}
+    .avatar-gradient{background:linear-gradient(135deg,#B6CDDB,#5EA3CA)}
+    .status-online{background:#10b981}
+    .search-input:focus{border-color:#5EA3CA}
+    .glass-effect{background:rgba(255,255,255,.95)}
+    .icon-button:hover{background:rgba(255,255,255,.2)}
+  </style>
+</head>
+<body class="bg-white min-h-screen">
+  <!-- Navigation Header -->
+  <nav class="navbar-gradient text-white px-4 py-3 sticky top-0 z-50 shadow-lg">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <button class="back-icon icon-button p-2 hover:bg-white/10 rounded-full transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+
+        <div>
+          <h1 class="text-xl font-bold">Messages</h1>
+          <p class="text-xs text-white/80">Stay connected with your roommates</p>
+        </div>
+      </div>
+      <button class="menu-icon icon-button p-2 hover:bg-white/10 rounded-full transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zM12 13a1 1 0 110-2 1 1 0 010 2zM12 20a1 1 0 110-2 1 1 0 010 2z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Search Section -->
+  <div class="px-4 py-4 bg-white border-b border-gray-100">
+    <div class="relative">
+      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+      <input type="text" 
+             class="search-input w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 transition-all"
+             placeholder="Search conversations...">
+    </div>
+  </div>
+
+
+
+  <!-- Chat List -->
+  <div class="flex-1 bg-white">
+    <div class="px-4 py-3 border-b border-gray-100">
+      <h2 class="text-lg font-semibold text-gray-800">Recent Conversations</h2>
+    </div>
+    
+    <div class="divide-y divide-gray-100">
+
+      {% for thread in threads %}
+      <div class="thread-item chat-item p-4 hover:bg-gray-50 cursor-pointer">
+        <a href="{{ url_for('view_chat', room_id=thread.room_id, other_user_id=thread.other_user_id) }}" class="block">
+          <div class="flex items-center space-x-4">
+            <div class="relative">
+              <div class="avatar-gradient w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                {{ thread.other_user_name[0].upper() }}
+              </div>
+              <div class="status-online absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="thread-title text-base font-semibold text-gray-900 truncate">{{ thread.other_user_name }}</h3>
+                <span class="thread-time text-xs text-gray-500 font-medium">12:34 PM</span>
+              </div>
+              <div class="flex items-center space-x-2 mb-1">
+                <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <p class="text-sm text-gray-600 truncate">Click to start chatting...</p>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="button-gradient px-2 py-1 text-white text-xs font-medium rounded-full">Room {{ thread.room_id }}</span>
+                <span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Online</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% else %}
+      <div class="text-center py-16">
+        <div class="avatar-gradient mx-auto w-24 h-24 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">No chats yet</h3>
+        <p class="text-gray-600 max-w-sm mx-auto">Start a new conversation to connect with your roommates and make new friends!</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  
+ <script>
+  // Back icon click → redirect based on user_type
+
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const backBtn = document.querySelector('.back-icon');
+    if (backBtn) {
+      const userRole = "{{ session.get('role') }}";
+
+      backBtn.onclick = () => {
+        if (userRole === "student") {
+          window.location.href = "{{ url_for('student_dashboard') }}";
+        } else if (userRole === "owner") {
+          window.location.href = "{{ url_for('owner_dashboard') }}";
+        } else {
+          window.location.href = "/";
+        }
+      };
+    }
+  });
+
+
+
+
+  // Search filter for thread titles
+  const searchInput = document.querySelector('.search-input');
+  const threadItems = document.querySelectorAll('.thread-item');
+
+  searchInput.oninput = () => {
+    threadItems.forEach(item => {
+      const title = item.querySelector('.thread-title').textContent.toLowerCase();
+      const query = searchInput.value.toLowerCase();
+      item.style.display = title.includes(query) ? 'block' : 'none';
+    });
+  };
+
+  // Clicking on chat item (but not on anchor) navigates to the link
+  document.querySelectorAll('.chat-item').forEach(item => {
+    item.onclick = e => {
+      if (!e.target.closest('a')) {
+        const link = item.querySelector('a');
+        if (link) window.location.href = link.href;
+      }
+    };
+  });
+</script>
+
+</body>
+</html>

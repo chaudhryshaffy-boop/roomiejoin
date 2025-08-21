@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - RoomieConnect</title>
+    <meta name="description" content="Privacy Policy for RoomieConnect platform">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#B6CDDB',
+                            DEFAULT: '#5EA3CA',
+                            dark: '#4A829F',
+                        },
+                        dark: '#0f172a',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #5EA3CA;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A829F;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #5EA3CA, #B6CDDB);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(135deg, #5EA3CA, #B6CDDB);
+        }
+        
+        /* Button shadows */
+        .btn-shadow {
+            box-shadow: 0 4px 14px 0 rgba(94, 163, 202, 0.25);
+        }
+
+        .btn-shadow:hover {
+            box-shadow: 0 6px 20px 0 rgba(94, 163, 202, 0.35);
+        }
+        
+        /* Gradient Orbs */
+        .gradient-orb {
+            background: radial-gradient(circle, rgba(94, 163, 202, 0.1) 0%, transparent 70%);
+        }
+        
+        .gradient-orb-2 {
+            background: radial-gradient(circle, rgba(182, 205, 219, 0.08) 0%, transparent 70%);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-900 bg-white">
+    <!-- Back Button -->
+    <div class="fixed top-4 left-4 z-50">
+        <a href="/" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-white border border-gray-200 rounded-xl font-semibold text-sm sm:text-base text-gray-700 hover:bg-gray-50 hover:border-primary hover:text-primary btn-shadow transition-all">
+            <i class="fas fa-arrow-left"></i>
+            <span class="hidden sm:inline">Back</span>
+        </a>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="relative bg-gray-50 pt-24 sm:pt-20 pb-12 sm:pb-16 overflow-hidden">
+        <!-- Animated Background Orbs -->
+        <div class="absolute -top-1/2 -right-1/3 w-full sm:w-4/5 h-full gradient-orb"></div>
+        <div class="absolute -bottom-1/3 -left-1/4 w-4/5 sm:w-3/5 h-full gradient-orb-2"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-primary-light/30 text-primary px-3 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm mb-4 animate-fade-in">
+                    <i class="fas fa-shield-alt"></i> Your Privacy Matters
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-dark mb-4 animate-fade-in">
+                    Privacy Policy
+                </h1>
+                <p class="text-base sm:text-lg text-gray-600 animate-slide-up px-4 sm:px-0">
+                    Understanding how we protect and use your personal information
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Privacy Content -->
+    <section class="py-8 sm:py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <!-- Effective Date Card -->
+                <div class="bg-gradient-to-r from-primary-light/20 to-primary/20 rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8 shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-calendar-alt text-xl sm:text-2xl text-primary"></i>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-sm sm:text-base">Effective Date</h3>
+                            <p class="text-primary font-medium text-sm sm:text-base">January 1, 2025</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Introduction -->
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100 mb-6 sm:mb-8">
+                    <p class="text-base sm:text-lg text-gray-700 leading-relaxed">
+                        This Privacy Policy explains how RoomieJoin ("we", "our", "us") collects, uses, and protects your personal data when you use our platform.
+                    </p>
+                </div>
+                
+                <!-- Privacy Sections -->
+                <div class="space-y-6 sm:space-y-8">
+                    <!-- Section 1: Information We Collect -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex flex-col sm:flex-row items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <h2 class="text-xl sm:text-2xl font-bold text-dark mb-4">1. Information We Collect</h2>
+                                <div class="space-y-3 sm:space-y-4">
+                                    <div class="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-6">
+                                        <h3 class="font-semibold text-primary mb-2 flex items-center gap-2 text-sm sm:text-base">
+                                            <i class="fas fa-user-circle"></i> Personal Info
+                                        </h3>
+                                        <p class="text-gray-700 text-sm sm:text-base">Name, email, phone number, city, gender, etc.</p>
+                                    </div>
+                                    <div class="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-6">
+                                        <h3 class="font-semibold text-primary mb-2 flex items-center gap-2 text-sm sm:text-base">
+                                            <i class="fas fa-chart-line"></i> Usage Data
+                                        </h3>
+                                        <p class="text-gray-700 text-sm sm:text-base">Device info, IP address, browser type, access times.</p>
+                                    </div>
+                                    <div class="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-6">
+                                        <h3 class="font-semibold text-primary mb-2 flex items-center gap-2 text-sm sm:text-base">
+                                            <i class="fas fa-map-marker-alt"></i> Location Info
+                                        </h3>
+                                        <p class="text-gray-700 text-sm sm:text-base">If enabled by the user.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 2: How We Use Your Data -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex flex-col sm:flex-row items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <h2 class="text-xl sm:text-2xl font-bold text-dark mb-4">2. How We Use Your Data</h2>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-primary mt-1 text-sm sm:text-base flex-shrink-0"></i>
+                                        <span class="text-gray-700 text-sm sm:text-base">To create your profile and match you with potential roommates.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-primary mt-1 text-sm sm:text-base flex-shrink-0"></i>
+                                        <span class="text-gray-700 text-sm sm:text-base">To communicate with you (notifications, updates).</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-primary mt-1 text-sm sm:text-base flex-shrink-0"></i>
+                                        <span class="text-gray-700 text-sm sm:text-base">To improve our services and user experience.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-primary mt-1 text-sm sm:text-base flex-shrink-0"></i>
+                                        <span class="text-gray-700 text-sm sm:text-base">To comply with legal obligations.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 3: Sharing of Information -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex flex-col sm:flex-row items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <h2 class="text-xl sm:text-2xl font-bold text-dark mb-4">3. Sharing of Information</h2>
+                                <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded-lg mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-lock text-green-600 flex-shrink-0"></i>
+                                        <p class="text-gray-700 font-semibold text-sm sm:text-base">We do NOT sell or rent your data.</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-3 text-sm sm:text-base">Your data may be shared with:</p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start gap-3">
+                                        <i class="fas fa-users text-primary mt-1 text-sm sm:text-base flex-shrink-0"></i>
+                                        <span class="text-gray-700 text-sm sm:text-base">RoomieConnect team members (for support or moderation).</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fas fa-server text-primary mt-1 text-sm sm:text-base flex-shrink-0"></i>
+                                        <span class="text-gray-700 text-sm sm:text-base">Service providers (like hosting or analytics).</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fas fa-balance-scale text-primary mt-1 text-sm sm:text-base flex-shrink-0"></i>
+                                        <span class="text-gray-700 text-sm sm:text-base">Authorities, if required by law.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 4: Cookies and Tracking -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex flex-col sm:flex-row items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
+                                <i class="fas fa-cookie-bite"></i>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <h2 class="text-xl sm:text-2xl font-bold text-dark mb-4">4. Cookies and Tracking</h2>
+                                <p class="text-gray-700 leading-relaxed text-sm sm:text-base">
+                                    We use cookies and similar technologies to enhance your experience and collect usage data. You can disable cookies in your browser settings.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 5: Data Security -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex flex-col sm:flex-row items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <h2 class="text-xl sm:text-2xl font-bold text-dark mb-4">5. Data Security</h2>
+                                <p class="text-gray-700 leading-relaxed text-sm sm:text-base">
+                                    We use industry-standard measures to protect your data, but no system is 100% secure. Please keep your password confidential.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 6: Your Rights -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex flex-col sm:flex-row items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <h2 class="text-xl sm:text-2xl font-bold text-dark mb-4">6. Your Rights</h2>
+                                <p class="text-gray-700 mb-4 text-sm sm:text-base">You have the right to:</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                                    <div class="bg-primary-light/20 rounded-xl p-4 text-center">
+                                        <i class="fas fa-eye text-2xl sm:text-3xl text-primary mb-2"></i>
+                                        <p class="text-gray-700 font-medium text-sm sm:text-base">Access your data</p>
+                                    </div>
+                                    <div class="bg-primary-light/20 rounded-xl p-4 text-center">
+                                        <i class="fas fa-edit text-2xl sm:text-3xl text-primary mb-2"></i>
+                                        <p class="text-gray-700 font-medium text-sm sm:text-base">Request correction or deletion</p>
+                                    </div>
+                                    <div class="bg-primary-light/20 rounded-xl p-4 text-center sm:col-span-2 md:col-span-1">
+                                        <i class="fas fa-hand-paper text-2xl sm:text-3xl text-primary mb-2"></i>
+                                        <p class="text-gray-700 font-medium text-sm sm:text-base">Withdraw consent at any time</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 7: Children's Privacy -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex flex-col sm:flex-row items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <h2 class="text-xl sm:text-2xl font-bold text-dark mb-4">7. Children's Privacy</h2>
+                                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-exclamation-triangle text-yellow-600 mt-1 flex-shrink-0"></i>
+                                        <p class="text-gray-700 leading-relaxed text-sm sm:text-base">
+                                            Our platform is not intended for children under 13. We do not knowingly collect personal data from minors.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 8: Contact Us -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                        <div class="flex flex-col sm:flex-row items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <h2 class="text-xl sm:text-2xl font-bold text-dark mb-4">8. Contact Us</h2>
+                                <p class="text-gray-700 leading-relaxed mb-4 text-sm sm:text-base">
+                                    If you have questions about our Privacy Policy or Terms, please contact us at:
+                                </p>
+                                <a href="mailto:support@roomieconnect.com?subject=FAQ%20Question&body=Hi%20RoomieJoint%20team%2C%0A%0AI%20have%20a%20question%20about..." 
+                                   class="block bg-gradient-to-r from-primary-light/20 to-primary/20 rounded-xl p-4 sm:p-6 text-center hover:from-primary-light/30 hover:to-primary/30 transition-all">
+                                    <i class="fas fa-envelope text-2xl sm:text-3xl text-primary mb-3"></i>
+                                    <p class="text-lg sm:text-xl font-semibold text-primary break-all">support@roomieconnect.pk</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom CTA Section -->
+                <div class="mt-8 sm:mt-12 bg-gradient-to-r from-primary-light/20 to-primary/20 rounded-2xl sm:rounded-3xl p-6 sm:p-8 text-center">
+                    <i class="fas fa-shield-alt text-3xl sm:text-4xl text-primary mb-4"></i>
+                    <h3 class="text-xl sm:text-2xl font-bold text-dark mb-4">Your Privacy is Our Priority</h3>
+                    <p class="text-gray-700 mb-6 text-sm sm:text-base px-4 sm:px-0">
+                        We are committed to protecting your personal information and being transparent about how we use it.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="/terms" class="px-4 sm:px-6 py-3 bg-white text-primary border-2 border-primary rounded-xl font-semibold hover:bg-primary-light hover:-translate-y-0.5 btn-shadow transition-all text-sm sm:text-base">
+                            <i class="fas fa-file-contract mr-2"></i>
+                            View Terms & Conditions
+                        </a>
+                        <a href="/" class="px-4 sm:px-6 py-3 gradient-bg text-white rounded-xl font-semibold hover:-translate-y-0.5 btn-shadow transition-all text-sm sm:text-base">
+                            <i class="fas fa-home mr-2"></i>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Add animation classes on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.animate-fade-in, .animate-slide-up');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                
+                if (elementTop < window.innerHeight && elementBottom > 0) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>

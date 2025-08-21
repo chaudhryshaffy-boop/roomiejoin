@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - RoomieConnect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#5EA3CA',
+            secondary: '#B6CDDB',
+            accent: '#06b6d4',
+            success: '#10b981',
+            warning: '#f59e0b',
+            error: '#ef4444',
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.5s ease-out',
+            'slide-in-left': 'slideInLeft 0.6s ease-out',
+            'ripple': 'ripple 0.6s ease-out',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            slideInLeft: {
+              '0%': { opacity: '0', transform: 'translateX(-100px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' }
+            },
+            ripple: {
+              'to': { transform: 'scale(2)', opacity: '0' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white min-h-screen font-sans">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-[#B6CDDB] to-[#5EA3CA] shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <a href="/" class="flex items-center space-x-2">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="h-10 w-10 object-contain">
+          <span class="font-display font-extrabold text-xl sm:text-2xl gradient-text text-white">RoomieJoin</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-6 lg:space-x-8">
+          <a href="{{ url_for('student_bookings') }}" 
+             class="text-white/90 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-white/10">
+            My Bookings
+          </a>
+          <a href="{{ url_for('messages_inbox') }}" 
+             class="text-white/90 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-white/10">
+            Messages
+          </a>
+          <a href="{{ url_for('student_favorites') }}" 
+             class="text-white/90 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-white/10">
+            Favorites
+          </a>
+          <a href="{{ url_for('student_notifications') }}" 
+             class="text-white/90 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-white/10">
+            Notifications
+          </a>
+        </nav>
+
+        <!-- Profile Button -->
+        <div class="hidden md:flex items-center space-x-4">
+          <a href="{{ url_for('public_profile', user_id=session.get('user_id')) }}" 
+             class="bg-white text-[#5EA3CA] px-4 py-2 rounded-full text-sm font-medium hover:bg-white/90 transition-all duration-200 shadow-md">
+            {{ session.get('user_name', '?')[0]|upper }}
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden">
+          <button id="mobileMenuBtn" 
+                  class="bg-white/20 inline-flex items-center justify-center p-2 rounded-md text-white hover:text-white hover:bg-white/30 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white shadow-sm">
+            <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobileMenu" class="md:hidden hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white/10 backdrop-blur-sm border-t border-white/20">
+        <a href="{{ url_for('student_bookings') }}" 
+           class="text-white/90 hover:text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">
+          My Bookings
+        </a>
+        <a href="{{ url_for('messages_inbox') }}" 
+           class="text-white/90 hover:text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">
+          Messages
+        </a>
+        <a href="{{ url_for('student_favorites') }}" 
+           class="text-white/90 hover:text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">
+          Favorites
+        </a>
+        <a href="{{ url_for('student_notifications') }}" 
+           class="text-white/90 hover:text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">
+          Notifications
+        </a>
+        <a href="{{ url_for('public_profile', user_id=user.id) }}" 
+           class="bg-white text-[#5EA3CA] block px-3 py-2 rounded-md text-base font-medium shadow-sm">
+          Profile
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Hamburger Menu for Filters -->
+  <button id="hamburgerBtn" 
+          class="lg:hidden fixed top-20 left-4 z-50 bg-gradient-to-r from-[#B6CDDB] to-[#5EA3CA] text-white p-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 flex flex-col justify-center items-center gap-1">
+    <span class="hamburger-line w-5 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+    <span class="hamburger-line w-5 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+    <span class="hamburger-line w-5 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+  </button>
+
+  <!-- Filter Overlay -->
+  <div id="filterOverlay" 
+       class="lg:hidden fixed inset-0 bg-black/50 z-40 opacity-0 invisible transition-all duration-300"></div>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-[#B6CDDB]/20 via-white to-[#5EA3CA]/20 py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 sm:mb-6">
+          Find Your Perfect 
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#B6CDDB] to-[#5EA3CA]">
+            Room & Roommate
+          </span>
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8 max-w-2xl mx-auto px-4">
+          Browse through verified rooms and connect with compatible roommates in your area
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="mainContent" class="max-w-7xl mx-auto px-4 lg:px-8 py-6 sm:py-8">
+    <div class="grid lg:grid-cols-[300px_1fr] gap-6 lg:gap-8">
+      
+      <!-- Filter Form -->
+      <div class="lg:relative">
+        <form method="get" id="filterForm" 
+              class="lg:relative fixed top-0 left-0 lg:left-auto w-full lg:w-auto max-w-sm lg:max-w-none h-full lg:h-auto bg-white rounded-none lg:rounded-2xl p-6 shadow-xl lg:shadow-lg border-0 lg:border lg:border-gray-100 lg:sticky lg:top-24 max-h-screen lg:max-h-[calc(100vh-120px)] overflow-y-auto z-40 -translate-x-full lg:translate-x-0 transition-all duration-300">
+          
+          <div class="flex items-center justify-between mb-6 mt-16 lg:mt-0">
+            <h3 class="text-lg font-semibold text-gray-900">Search Filters</h3>
+            <div class="w-8 h-8 bg-gradient-to-r from-[#B6CDDB]/20 to-[#5EA3CA]/20 rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4 text-[#5EA3CA]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.707A1 1 0 013 7V4z"/>
+              </svg>
+            </div>
+          </div>
+          
+          <!-- Filter Inputs -->
+          <div class="space-y-6 mb-6">
+            <!-- City -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
+              <select name="city" id="citySelect"
+                      class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5EA3CA] focus:border-[#5EA3CA] transition-all duration-200">
+                <option value="">Any City</option>
+                {% for city_option in cities %}
+                  <option value="{{ city_option }}" {% if filters.city == city_option %}selected{% endif %}>{{ city_option }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            
+            <!-- Price Range -->
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Min Price</label>
+                <input type="number" name="min_price" id="minPriceInput" placeholder="0" value="{{ filters.min_price or '' }}"
+                       class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5EA3CA] focus:border-[#5EA3CA] transition-all duration-200">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Max Price</label>
+                <input type="number" name="max_price" id="maxPriceInput" placeholder="Any" value="{{ filters.max_price or '' }}"
+                       class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5EA3CA] focus:border-[#5EA3CA] transition-all duration-200">
+              </div>
+            </div>
+            
+            <!-- Gender Preference -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Gender Preference</label>
+              <select name="gender" id="genderSelect"
+                      class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5EA3CA] focus:border-[#5EA3CA] transition-all duration-200">
+                {% if profile.gender == 'male' %}
+                  <option value="male" selected>Male</option>
+                {% elif profile.gender == 'female' %}
+                  <option value="female" selected>Female</option>
+                {% endif %}
+              </select>
+            </div>
+
+
+
+            
+            <!-- Institute/University -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Institute/University</label>
+              <select name="institute_id" id="instituteSelect"
+                       class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5EA3CA] focus:border-[#5EA3CA] transition-all duration-200">
+                 <option value="">Any Institute</option>
+                 {% for institute in institutes %}
+                   <option value="{{ institute.id }}" {% if filters.institute_id and filters.institute_id|string == institute.id|string %}selected{% endif %}>
+                     {{ institute.name }}
+                   </option>
+                 {% endfor %}
+              </select>
+
+            </div>
+            
+            <!-- Room Type -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Room Type</label>
+              <select name="room_type" id="roomTypeSelect"
+                      class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5EA3CA] focus:border-[#5EA3CA] transition-all duration-200">
+                <option value="">Any Room Type</option>
+                <option value="single" {% if filters.room_type == 'single' %}selected{% endif %}>Single</option>
+                <option value="shared" {% if filters.room_type == 'shared' %}selected{% endif %}>Shared</option>
+                <option value="studio" {% if filters.room_type == 'studio' %}selected{% endif %}>Studio</option>
+              </select>
+            </div>
+            
+            <!-- Minimum Rating -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Minimum Rating</label>
+              <select name="min_rating" id="minRatingSelect"
+                      class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5EA3CA] focus:border-[#5EA3CA] transition-all duration-200">
+                <option value="">Any Rating</option>
+                <option value="1" {% if filters.min_rating == '1' %}selected{% endif %}>1+ Stars</option>
+                <option value="2" {% if filters.min_rating == '2' %}selected{% endif %}>2+ Stars</option>
+                <option value="3" {% if filters.min_rating == '3' %}selected{% endif %}>3+ Stars</option>
+                <option value="4" {% if filters.min_rating == '4' %}selected{% endif %}>4+ Stars</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Amenities -->
+          <div class="mb-8">
+            <h4 class="text-sm font-medium text-gray-700 mb-4">Amenities</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center cursor-pointer bg-gradient-to-r from-[#B6CDDB]/10 to-[#5EA3CA]/10 rounded-lg p-3 hover:from-[#B6CDDB]/20 hover:to-[#5EA3CA]/20 transition-all duration-200">
+                <input type="checkbox" name="wifi" value="1" {% if filters.wifi %}checked{% endif %} 
+                       class="rounded border-gray-300 text-[#5EA3CA] focus:ring-[#5EA3CA]">
+                <span class="ml-2 text-sm text-gray-700">WiFi</span>
+              </label>
+              
+              <label class="flex items-center cursor-pointer bg-gradient-to-r from-[#B6CDDB]/10 to-[#5EA3CA]/10 rounded-lg p-3 hover:from-[#B6CDDB]/20 hover:to-[#5EA3CA]/20 transition-all duration-200">
+                <input type="checkbox" name="furnished" value="1" {% if filters.furnished %}checked{% endif %} 
+                       class="rounded border-gray-300 text-[#5EA3CA] focus:ring-[#5EA3CA]">
+                <span class="ml-2 text-sm text-gray-700">Furnished</span>
+              </label>
+              
+              <label class="flex items-center cursor-pointer bg-gradient-to-r from-[#B6CDDB]/10 to-[#5EA3CA]/10 rounded-lg p-3 hover:from-[#B6CDDB]/20 hover:to-[#5EA3CA]/20 transition-all duration-200">
+                <input type="checkbox" name="ac" value="1" {% if filters.ac %}checked{% endif %} 
+                       class="rounded border-gray-300 text-[#5EA3CA] focus:ring-[#5EA3CA]">
+                <span class="ml-2 text-sm text-gray-700">AC</span>
+              </label>
+              
+              <label class="flex items-center cursor-pointer bg-gradient-to-r from-[#B6CDDB]/10 to-[#5EA3CA]/10 rounded-lg p-3 hover:from-[#B6CDDB]/20 hover:to-[#5EA3CA]/20 transition-all duration-200">
+                <input type="checkbox" name="heater" value="1" {% if filters.heater %}checked{% endif %} 
+                       class="rounded border-gray-300 text-[#5EA3CA] focus:ring-[#5EA3CA]">
+                <span class="ml-2 text-sm text-gray-700">Heater</span>
+              </label>
+              
+              <label class="flex items-center cursor-pointer bg-gradient-to-r from-[#B6CDDB]/10 to-[#5EA3CA]/10 rounded-lg p-3 hover:from-[#B6CDDB]/20 hover:to-[#5EA3CA]/20 transition-all duration-200">
+                <input type="checkbox" name="laundry" value="1" {% if filters.laundry %}checked{% endif %} 
+                       class="rounded border-gray-300 text-[#5EA3CA] focus:ring-[#5EA3CA]">
+                <span class="ml-2 text-sm text-gray-700">Laundry</span>
+              </label>
+              
+              <label class="flex items-center cursor-pointer bg-gradient-to-r from-[#B6CDDB]/10 to-[#5EA3CA]/10 rounded-lg p-3 hover:from-[#B6CDDB]/20 hover:to-[#5EA3CA]/20 transition-all duration-200">
+                <input type="checkbox" name="parking" value="1" {% if filters.parking %}checked{% endif %} 
+                       class="rounded border-gray-300 text-[#5EA3CA] focus:ring-[#5EA3CA]">
+                <span class="ml-2 text-sm text-gray-700">Parking</span>
+              </label>
+              
+              <label class="flex items-center cursor-pointer bg-gradient-to-r from-[#B6CDDB]/10 to-[#5EA3CA]/10 rounded-lg p-3 hover:from-[#B6CDDB]/20 hover:to-[#5EA3CA]/20 transition-all duration-200">
+                <input type="checkbox" name="kitchen_access" value="1" {% if filters.kitchen_access %}checked{% endif %} 
+                       class="rounded border-gray-300 text-[#5EA3CA] focus:ring-[#5EA3CA]">
+                <span class="ml-2 text-sm text-gray-700">Kitchen</span>
+              </label>
+              
+              <label class="flex items-center cursor-pointer bg-gradient-to-r from-[#B6CDDB]/10 to-[#5EA3CA]/10 rounded-lg p-3 hover:from-[#B6CDDB]/20 hover:to-[#5EA3CA]/20 transition-all duration-200">
+                <input type="checkbox" name="security" value="1" {% if filters.security %}checked{% endif %} 
+                       class="rounded border-gray-300 text-[#5EA3CA] focus:ring-[#5EA3CA]">
+                <span class="ml-2 text-sm text-gray-700">Security</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="space-y-3">
+            <button type="submit" id="searchBtn" 
+                    class="w-full bg-gradient-to-r from-[#B6CDDB] to-[#5EA3CA] text-white py-3 px-4 rounded-xl font-medium hover:shadow-lg transition-all duration-200 shadow-md">
+              Search Rooms
+            </button>
+            <a href="{{ url_for('student_dashboard', reset=1) }}" 
+               class="block w-full bg-white text-gray-700 py-3 px-4 rounded-xl font-medium text-center hover:bg-gray-50 transition-colors border border-gray-200 shadow-sm">
+              Reset Filters
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Content Area -->
+      <div class="min-h-[500px]">
+        <!-- Room Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 mb-8">
+          {% for room in rooms %}
+          <a href="{{ url_for('view_room', room_id=room.id) }}" class="group block">
+            <div class="property-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 animate-fade-in-up transform hover:-translate-y-1" 
+                 data-room-id="{{ room.id }}">
+              
+              {% if room.image_url %}
+              <div class="overflow-hidden h-40 sm:h-48 relative">
+                <img src="{{ room.image_url }}" alt="{{ room.title }}" 
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+              </div>
+              {% endif %}
+              
+              <div class="p-4 sm:p-6">
+                <div class="flex justify-between items-start mb-3">
+                  <h3 class="text-base sm:text-lg font-semibold text-gray-900 line-clamp-2 flex-1">{{ room.title }}</h3>
+                </div>
+                
+                <div class="flex items-center text-gray-500 text-sm mb-2">
+                  <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                  </svg>
+                  {{ room.city }}{% if room.area %}, {{ room.area }}{% endif %}
+                </div>
+                
+                <div class="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#B6CDDB] to-[#5EA3CA] mb-2">
+                  PKR {{ room.rent_amount }}
+                  <span class="text-sm font-normal text-gray-500">/month</span>
+                </div>
+                
+                <p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-4">{{ room.description }}</p>
+                
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center text-xs text-gray-600">
+                    🛏️ Slots left:
+                    <span class="ml-1 font-medium text-gray-800">{{ room.slots_left }}</span>
+                  </div>
+                  <div class="flex items-center text-xs text-green-600">
+                    🤝 Match:
+                    <span class="ml-1 font-medium">{{ room.match_percentage }}%</span>
+                  </div>
+                </div>
+
+                {% if room.occupants %}
+                <div class="mb-4">
+                  <div class="text-xs font-semibold text-gray-700 mb-1">Current Occupants:</div>
+                  <ul class="space-y-1 text-xs text-gray-600">
+                    {% for occ in room.occupants %}
+                    <li class="flex justify-between">
+                      <span>{{ occ.full_name or occ.student_id|truncate(8, True, '...') }}</span>
+                      <span class="text-gray-400">{{ occ.joined_at[:10] if occ.joined_at else '' }}</span>
+                    </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+                {% endif %}
+                
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center text-sm text-green-600">
+                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Verified
+                  </div>
+                  <div class="text-sm font-medium text-[#5EA3CA] group-hover:text-[#B6CDDB] flex items-center">
+                    View Details
+                    <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center items-center mt-6 space-x-2">
+          {% if page > 1 %}
+          <a href="{{ url_for('student_dashboard', page=page-1, **filters) }}" 
+             class="px-3 py-2 text-sm bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+            « Previous
+          </a>
+          {% else %}
+          <span class="px-3 py-2 text-sm bg-gray-100 text-gray-400 rounded-lg cursor-not-allowed">« Previous</span>
+          {% endif %}
+
+          <span class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg">
+            Page {{ page }}
+          </span>
+
+          {% if has_more %}
+          <a href="{{ url_for('student_dashboard', page=page+1, **filters) }}" 
+             class="px-3 py-2 text-sm bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+            Next »
+          </a>
+          {% else %}
+          <span class="px-3 py-2 text-sm bg-gray-100 text-gray-400 rounded-lg cursor-not-allowed">Next »</span>
+          {% endif %}
+        </div>
+
+        <!-- Empty State -->
+        {% if not rooms %}
+        <div class="text-center py-16 sm:py-20 bg-white rounded-2xl shadow-lg border border-gray-100">
+          <div class="w-16 h-16 bg-gradient-to-r from-[#B6CDDB]/20 to-[#5EA3CA]/20 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-8 h-8 text-[#5EA3CA]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 8l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">No rooms found</h3>
+          <p class="text-gray-600 max-w-md mx-auto px-4">Try adjusting your filters to find the perfect room for you! We have thousands of verified rooms available.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Mobile navigation toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Mobile filter toggle
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const filterForm = document.getElementById('filterForm');
+    const filterOverlay = document.getElementById('filterOverlay');
+    const mainContent = document.getElementById('mainContent');
+    
+    function toggleMobileFilter() {
+      const isOpen = filterForm.classList.contains('translate-x-0');
+      
+      if (isOpen) {
+        filterForm.classList.remove('translate-x-0');
+        filterForm.classList.add('-translate-x-full');
+        filterOverlay.classList.remove('opacity-100', 'visible');
+        filterOverlay.classList.add('opacity-0', 'invisible');
+        hamburgerBtn.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      } else {
+        filterForm.classList.remove('-translate-x-full');
+        filterForm.classList.add('translate-x-0');
+        filterOverlay.classList.remove('opacity-0', 'invisible');
+        filterOverlay.classList.add('opacity-100', 'visible');
+        hamburgerBtn.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    // Event listeners for mobile filter
+    if (hamburgerBtn) {
+      hamburgerBtn.addEventListener('click', toggleMobileFilter);
+    }
+    
+    if (filterOverlay) {
+      filterOverlay.addEventListener('click', toggleMobileFilter);
+    }
+
+    // Handle form submission with loading state
+    const searchBtn = document.getElementById('searchBtn');
+    const filterFormEl = document.getElementById('filterForm');
+    
+    if (filterFormEl && searchBtn) {
+      filterFormEl.addEventListener('submit', function() {
+        searchBtn.innerHTML = 'Searching...';
+        searchBtn.disabled = true;
+      });
+    }
+
+    // Add hamburger animation
+    if (hamburgerBtn) {
+      const hamburgerLines = hamburgerBtn.querySelectorAll('.hamburger-line');
+      
+      hamburgerBtn.addEventListener('click', function() {
+        hamburgerLines.forEach((line, index) => {
+          if (hamburgerBtn.classList.contains('active')) {
+            line.style.transform = '';
+            line.style.opacity = '';
+          } else {
+            if (index === 0) {
+              line.style.transform = 'rotate(45deg) translate(6px, 6px)';
+            } else if (index === 1) {
+              line.style.opacity = '0';
+            } else if (index === 2) {
+              line.style.transform = 'rotate(-45deg) translate(6px, -6px)';
+            }
+          }
+        });
+      });
+    }
+
+    // Handle window resize for mobile filter
+    window.addEventListener('resize', function() {
+      if (window.innerWidth >= 1024) {
+        // Desktop view - ensure filter is visible and body scroll is enabled
+        if (filterForm) {
+          filterForm.classList.remove('-translate-x-full');
+          filterForm.classList.add('translate-x-0');
+        }
+        if (filterOverlay) {
+          filterOverlay.classList.remove('opacity-100', 'visible');
+          filterOverlay.classList.add('opacity-0', 'invisible');
+        }
+        if (hamburgerBtn) {
+          hamburgerBtn.classList.remove('active');
+        }
+        document.body.style.overflow = 'auto';
+      } else {
+        // Mobile view - hide filter by default
+        if (filterForm && !hamburgerBtn.classList.contains('active')) {
+          filterForm.classList.remove('translate-x-0');
+          filterForm.classList.add('-translate-x-full');
+        }
+      }
+    });
+
+    // Set proper responsive state on load
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.innerWidth >= 1024) {
+        // Desktop - show filter
+        if (filterForm) {
+          filterForm.classList.remove('-translate-x-full');
+          filterForm.classList.add('translate-x-0');
+        }
+      } else {
+        // Mobile - hide filter
+        if (filterForm) {
+          filterForm.classList.remove('translate-x-0');
+          filterForm.classList.add('-translate-x-full');
+        }
+      }
+    });
+  </script>
+
+  <style>
+    /* Additional responsive improvements */
+    @media (max-width: 640px) {
+      .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      
+      .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+
+    /* Smooth hamburger animation */
+    .hamburger-line {
+      transform-origin: center;
+    }
+    
+    /* Improved focus states for accessibility */
+    button:focus,
+    input:focus,
+    select:focus {
+      outline: 2px solid #5EA3CA;
+      outline-offset: 2px;
+    }
+    
+    /* Better mobile touch targets */
+    @media (max-width: 768px) {
+      button,
+      input,
+      select,
+      a {
+        min-height: 44px;
+      }
+    }
+
+    /* Enhanced visual feedback for selected filters */
+    select option:checked {
+      background-color: #5EA3CA;
+      color: white;
+    }
+  </style>
+</body>
+</html>

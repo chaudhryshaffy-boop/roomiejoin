@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Login - RoomieConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-light': '#B6CDDB',
+                        'brand-dark': '#5EA3CA'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+        }
+        .gradient-hover:hover {
+            background: linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%);
+        }
+        .nav-gradient {
+            background: linear-gradient(90deg, #B6CDDB 0%, #5EA3CA 50%, #B6CDDB 100%);
+        }
+        .btn-shadow {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .btn-shadow:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .bg-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(182, 205, 219, 0.3) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white bg-pattern flex items-center justify-center p-4">
+    <!-- Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 w-32 h-32 gradient-bg rounded-full opacity-20 floating-animation"></div>
+        <div class="absolute top-32 right-20 w-24 h-24 gradient-bg rounded-full opacity-15 floating-animation" style="animation-delay: -1s;"></div>
+        <div class="absolute bottom-20 left-1/4 w-20 h-20 gradient-bg rounded-full opacity-25 floating-animation" style="animation-delay: -2s;"></div>
+        <div class="absolute bottom-32 right-10 w-28 h-28 gradient-bg rounded-full opacity-20 floating-animation" style="animation-delay: -0.5s;"></div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="relative z-10 w-full max-w-md">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-20 h-20 gradient-bg rounded-full shadow-lg mb-4 floating-animation">
+                <span class="text-3xl text-white">🏠</span>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">RoomieJoin</h1>
+            <p class="text-gray-600">Admin Portal</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="bg-white rounded-2xl card-shadow p-8 border border-gray-100">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 gradient-bg rounded-full mb-4">
+                    <span class="text-2xl text-white">🔐</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Admin Login</h2>
+                <p class="text-gray-600 text-sm">Enter your credentials to access the admin panel</p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, msg in messages %}
+                        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm text-center">
+                            <div class="flex items-center justify-center">
+                                <span class="mr-2">⚠️</span>
+                                {{ msg }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Form -->
+            <form method="POST" class="space-y-6">
+                <div class="space-y-2">
+                    <label class="text-sm font-medium text-gray-700 flex items-center">
+                        <span class="mr-2">🔑</span>
+                        Admin Password
+                    </label>
+                    <input type="password" 
+                           name="password" 
+                           placeholder="Enter your admin password"
+                           class="w-full px-4 py-4 text-base border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-dark focus:border-transparent transition-all bg-gray-50 focus:bg-white" 
+                           required>
+                </div>
+
+                <button type="submit" 
+                        class="w-full gradient-bg gradient-hover text-white font-semibold py-4 px-6 rounded-xl btn-shadow text-base">
+                    <span class="flex items-center justify-center">
+                        <span class="mr-2">🚀</span>
+                        Login to Admin Panel
+                    </span>
+                </button>
+            </form>
+
+            <!-- Footer -->
+            <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+                <p class="text-xs text-gray-500">
+                    Secure admin access for RoomieConnect platform
+                </p>
+            </div>
+        </div>
+
+        <!-- Back Link -->
+        <div class="text-center mt-6">
+            <a href="/" class="inline-flex items-center text-sm text-gray-600 hover:text-brand-dark transition-colors">
+                <span class="mr-1">←</span>
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Background Decoration -->
+    <div class="fixed bottom-0 left-0 right-0 h-2 nav-gradient"></div>
+</body>
+</html>

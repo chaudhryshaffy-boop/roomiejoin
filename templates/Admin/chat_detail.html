@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Detail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            position: relative;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            border: 1px solid #dee2e6;
+        }
+
+        .chat-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            max-height: 60vh;
+        }
+
+        .messages-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            min-height: 400px;
+        }
+
+        .message-item {
+            display: flex;
+            flex-direction: column;
+            max-width: 70%;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-item.user1 {
+            align-self: flex-start;
+        }
+
+        .message-item.user2 {
+            align-self: flex-end;
+        }
+
+        .message-content {
+            padding: 15px 20px;
+            border-radius: 20px;
+            position: relative;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+
+        .message-item.user1 .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-item.user2 .message-content {
+            background: white;
+            color: #2c3e50;
+            border: 1px solid #e1e8ed;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        .message-item.user1 .message-sender {
+            color: #667eea;
+        }
+
+        .message-item.user2 .message-sender {
+            color: #6c757d;
+            text-align: right;
+        }
+
+        .message-text {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            align-self: flex-end;
+        }
+
+        .message-item.user1 .message-time {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .message-item.user2 .message-time {
+            color: #6c757d;
+        }
+
+        .no-messages {
+            text-align: center;
+            color: #6c757d;
+            font-size: 1.1rem;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 15px;
+            border: 2px dashed #dee2e6;
+            margin: 40px 0;
+        }
+
+        .no-messages::before {
+            content: "💬";
+            display: block;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+            align-self: flex-start;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+            text-decoration: none;
+            color: white;
+        }
+
+        .arrow-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover .arrow-icon {
+            transform: translateX(-3px);
+        }
+
+        .user-indicator {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        .user1-indicator {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .user2-indicator {
+            background: rgba(108, 117, 125, 0.1);
+            color: #6c757d;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .chat-header {
+                font-size: 1.4rem;
+                padding: 15px;
+            }
+            
+            .message-item {
+                max-width: 85%;
+            }
+            
+            .message-content {
+                padding: 12px 16px;
+            }
+            
+            .messages-container {
+                max-height: 50vh;
+            }
+        }
+
+        /* Custom scrollbar */
+        .messages-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 3px;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb:hover {
+            background: #5a6fd8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="chat-header">
+            💬 Chat between: {{ user1.full_name }} ↔️ {{ user2.full_name }}
+        </h2>
+        
+        <div class="messages-container">
+            <ul class="messages-list">
+                {% for msg in messages %}
+                    <li class="message-item {{ msg.sender_id == user1.id and 'user1' or 'user2' }}">
+                        <div class="message-sender">
+                            {% if msg.sender_id == user1.id %}
+                                {{ user1.full_name }}
+                            {% else %}
+                                {{ user2.full_name }}
+                            {% endif %}
+                            <span class="user-indicator {{ msg.sender_id == user1.id and 'user1-indicator' or 'user2-indicator' }}">
+                                {{ msg.sender_id == user1.id and 'User 1' or 'User 2' }}
+                            </span>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">{{ msg.text }}</div>
+                            <small class="message-time">({{ msg.created_at }})</small>
+                        </div>
+                    </li>
+                {% else %}
+                    <li class="no-messages">No messages found in this chat.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <a href="{{ url_for('admin.admin_chat_threads') }}" class="back-button">
+            <span class="arrow-icon">⬅</span> Back to Threads
+        </a>
+    </div>
+</body>
+</html>

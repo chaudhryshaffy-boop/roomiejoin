@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoomieJoin - Find Your Perfect Room & Roommate in Pakistan</title>
+    <meta name="description" content="Pakistan's trusted platform for students to find rooms and roommates. Verified profiles, budget matching, and real-time chat.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#B6CDDB',
+                            DEFAULT: '#5EA3CA',
+                            dark: '#4A829F',
+                        },
+                        dark: '#0f172a',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 20s ease-in-out infinite',
+                        'float-reverse': 'float 25s ease-in-out infinite reverse',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translate(0, 0) rotate(0deg)' },
+                            '33%': { transform: 'translate(30px, -30px) rotate(120deg)' },
+                            '66%': { transform: 'translate(-20px, 20px) rotate(240deg)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.2)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #5EA3CA;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A829F;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #5EA3CA, #B6CDDB);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(135deg, #5EA3CA, #B6CDDB);
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+        }
+        
+        /* Animated Gradient Orbs */
+        .gradient-orb {
+            background: radial-gradient(circle, rgba(94, 163, 202, 0.1) 0%, transparent 70%);
+        }
+        
+        .gradient-orb-2 {
+            background: radial-gradient(circle, rgba(182, 205, 219, 0.08) 0%, transparent 70%);
+        }
+
+        /* Button shadows */
+        .btn-shadow {
+            box-shadow: 0 4px 14px 0 rgba(94, 163, 202, 0.25);
+        }
+
+        .btn-shadow:hover {
+            box-shadow: 0 6px 20px 0 rgba(94, 163, 202, 0.35);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-900 bg-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="/" class="flex items-center space-x-2">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="h-10 w-10 object-contain">
+
+                    <span class="font-display font-extrabold text-2xl gradient-text">RoomieJoin</span>
+                </a>
+
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        Features
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#how-it-works" class="text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        How It Works
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        Reviews
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="contact" class="text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        Contact
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    
+                    <div class="flex items-center space-x-3">
+                        <a href="/login" class="px-6 py-2 border-2 border-primary text-primary rounded-xl font-semibold hover:bg-primary-light hover:border-primary-light hover:-translate-y-0.5 btn-shadow transition-all">
+                            Login
+                        </a>
+                        <a href="/signup" class="px-6 py-2 gradient-bg text-white rounded-xl font-semibold hover:-translate-y-0.5 btn-shadow transition-all">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-600 hover:text-primary" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <div class="container mx-auto px-4 py-4 space-y-3">
+                <a href="#features" class="block text-gray-600 hover:text-primary font-medium">Features</a>
+                <a href="#how-it-works" class="block text-gray-600 hover:text-primary font-medium">How It Works</a>
+                <a href="#testimonials" class="block text-gray-600 hover:text-primary font-medium">Reviews</a>
+                <a href="contact" class="block text-gray-600 hover:text-primary font-medium">Contact</a>
+                <div class="pt-3 space-y-2">
+                    <a href="/login" class="block w-full text-center px-6 py-2 border-2 border-primary text-primary rounded-xl font-semibold">Login</a>
+                    <a href="/signup" class="block w-full text-center px-6 py-2 gradient-bg text-white rounded-xl font-semibold btn-shadow">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative bg-white pt-32 pb-20 overflow-hidden">
+        <!-- Animated Background Orbs -->
+        <div class="absolute -top-1/2 -right-1/3 w-4/5 h-full gradient-orb animate-float"></div>
+        <div class="absolute -bottom-1/3 -left-1/4 w-3/5 h-full gradient-orb-2 animate-float-reverse"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="font-display text-5xl md:text-6xl font-extrabold text-dark mb-6 animate-fade-in">
+                    Find Your Perfect <span class="gradient-text">Room & Roommate with Roomie</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 animate-slide-up">
+                    Pakistan's most trusted platform for students. Connect with verified roommates, find budget-friendly rooms, and make lifelong friendships.
+                </p>
+                
+                <!-- Hero Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-slide-up">
+                    <a href="{{ url_for('explore_rooms') }}" class="group px-8 py-4 gradient-bg text-white rounded-2xl font-semibold text-lg flex items-center justify-center gap-2 hover:-translate-y-1 btn-shadow transition-all">
+                        <i class="fas fa-search"></i>
+                        Find a Room
+                        <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+                    </a>
+                    <a href="/login" class="group px-8 py-4 bg-white text-primary border-2 border-primary rounded-2xl font-semibold text-lg flex items-center justify-center gap-2 hover:gradient-bg hover:text-#5EA3CA hover:-translate-y-1 btn-shadow transition-all">
+                        <i class="fas fa-plus-circle"></i>
+                        List Your Room
+                    </a>
+                </div>
+
+                <!-- Helper Form Integration -->
+                <div class="max-w-2xl mx-auto bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-lg border border-gray-100">
+                    <div class="flex items-center gap-2 mb-4 justify-center">
+                        <i class="fas fa-robot text-primary text-xl"></i>
+                        <span class="font-semibold text-gray-700">Ask RoomieJoin Assistant</span>
+                    </div>
+                    <form id="helperForm" class="flex gap-2">
+                        <input type="text" name="question" placeholder="Ask about rooms, features, or anything..." class="flex-1 px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <button type="submit" class="px-6 py-3 gradient-bg text-white rounded-xl font-semibold hover:-translate-y-0.5 btn-shadow transition-all">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div id="helperAnswer" class="mt-4 p-4 bg-gray-50 rounded-xl text-gray-700 hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="bg-gradient-to-r from-primary-light/20 to-primary/20 rounded-3xl p-8 md:p-12 shadow-lg">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center stats-card">
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-users text-2xl text-primary"></i>
+                        </div>
+                        <div class="text-4xl font-extrabold gradient-text mb-2" data-count="5000">0</div>
+                        <div class="text-gray-600 font-medium">Verified Students</div>
+                    </div>
+                    
+                    <div class="text-center stats-card">
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-home text-2xl text-primary"></i>
+                        </div>
+                        <div class="text-4xl font-extrabold gradient-text mb-2" data-count="1200">0</div>
+                        <div class="text-gray-600 font-medium">Available Rooms</div>
+                    </div>
+                    
+                    <div class="text-center stats-card">
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-handshake text-2xl text-primary"></i>
+                        </div>
+                        <div class="text-4xl font-extrabold gradient-text mb-2" data-count="3500">0</div>
+                        <div class="text-gray-600 font-medium">Successful Matches</div>
+                    </div>
+                    
+                    <div class="text-center stats-card">
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-map-marker-alt text-2xl text-primary"></i>
+                        </div>
+                        <div class="text-4xl font-extrabold gradient-text mb-2" data-count="15">0</div>
+                        <div class="text-gray-600 font-medium">Cities Covered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 bg-primary-light/30 text-primary px-4 py-2 rounded-full font-semibold text-sm mb-4">
+                    <i class="fas fa-star"></i> Why Choose Us
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-extrabold text-dark mb-4">
+                    Everything You Need in One Platform
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We've built features that matter to Pakistani students and property owners
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature Card 1 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 gradient-bg transform scale-x-0 group-hover:scale-x-100 transition-transform"></div>
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary-light/30 to-primary/30 rounded-2xl flex items-center justify-center mb-6 group-hover:gradient-bg group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                        <i class="fas fa-shield-alt text-3xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-dark mb-3">100% Verified Profiles</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Every user undergoes strict verification through CNIC and student card validation. Only genuine students and verified property owners on our platform.
+                    </p>
+                </div>
+                
+                <!-- Feature Card 2 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 gradient-bg transform scale-x-0 group-hover:scale-x-100 transition-transform"></div>
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary-light/30 to-primary/30 rounded-2xl flex items-center justify-center mb-6 group-hover:gradient-bg group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                        <i class="fas fa-venus-mars text-3xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-dark mb-3">Gender-Based Filtering</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Respecting Pakistani culture and values, we provide appropriate room matching based on gender preferences for a comfortable living experience.
+                    </p>
+                </div>
+                
+                <!-- Feature Card 3 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 gradient-bg transform scale-x-0 group-hover:scale-x-100 transition-transform"></div>
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary-light/30 to-primary/30 rounded-2xl flex items-center justify-center mb-6 group-hover:gradient-bg group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                        <i class="fas fa-rupee-sign text-3xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-dark mb-3">Smart Budget Matching</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Our intelligent algorithm matches you with rooms and roommates within your budget range. No hidden costs, no financial surprises!
+                    </p>
+                </div>
+                
+                <!-- Feature Card 4 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 gradient-bg transform scale-x-0 group-hover:scale-x-100 transition-transform"></div>
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary-light/30 to-primary/30 rounded-2xl flex items-center justify-center mb-6 group-hover:gradient-bg group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                        <i class="fas fa-comments text-3xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-dark mb-3">Secure Real-Time Chat</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Connect instantly with potential roommates and property owners through our secure messaging system. Build trust before making decisions.
+                    </p>
+                </div>
+                
+                <!-- Feature Card 5 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 gradient-bg transform scale-x-0 group-hover:scale-x-100 transition-transform"></div>
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary-light/30 to-primary/30 rounded-2xl flex items-center justify-center mb-6 group-hover:gradient-bg group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                        <i class="fas fa-brain text-3xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-dark mb-3">AI-Powered Matching</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Our smart algorithm considers lifestyle preferences, study habits, and cleanliness levels to find your perfect roommate match.
+                    </p>
+                </div>
+                
+                <!-- Feature Card 6 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 gradient-bg transform scale-x-0 group-hover:scale-x-100 transition-transform"></div>
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary-light/30 to-primary/30 rounded-2xl flex items-center justify-center mb-6 group-hover:gradient-bg group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                        <i class="fas fa-map-marked-alt text-3xl text-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-dark mb-3">Location-Based Search</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Find rooms near your institute with our precise location filters. We cover all major educational hubs across Pakistan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-white relative overflow-hidden">
+        <!-- Background Line -->
+        <div class="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary-light to-transparent hidden lg:block"></div>
+        
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 bg-primary-light/30 text-primary px-4 py-2 rounded-full font-semibold text-sm mb-4">
+                    <i class="fas fa-rocket"></i> Simple Process
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-extrabold text-dark mb-4">
+                    How RoomieJoin Works
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Get started in just 4 simple steps
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+                <!-- Step 1 -->
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white border-4 border-primary-light rounded-full flex items-center justify-center mx-auto mb-6 font-display text-3xl font-extrabold text-primary group-hover:gradient-bg group-hover:text-white group-hover:border-transparent group-hover:scale-110 group-hover:rotate-360 transition-all">
+                        1
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Create Profile</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Sign up and complete your profile with preferences and verification documents
+                    </p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white border-4 border-primary-light rounded-full flex items-center justify-center mx-auto mb-6 font-display text-3xl font-extrabold text-primary group-hover:gradient-bg group-hover:text-white group-hover:border-transparent group-hover:scale-110 group-hover:rotate-360 transition-all">
+                        2
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Search & Filter</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Use smart filters to find rooms that match your budget and preferences
+                    </p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white border-4 border-primary-light rounded-full flex items-center justify-center mx-auto mb-6 font-display text-3xl font-extrabold text-primary group-hover:gradient-bg group-hover:text-white group-hover:border-transparent group-hover:scale-110 group-hover:rotate-360 transition-all">
+                        3
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Connect & Chat</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Message property owners and potential roommates to discuss details
+                    </p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white border-4 border-primary-light rounded-full flex items-center justify-center mx-auto mb-6 font-display text-3xl font-extrabold text-primary group-hover:gradient-bg group-hover:text-white group-hover:border-transparent group-hover:scale-110 group-hover:rotate-360 transition-all">
+                        4
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Move In</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Finalize your perfect match and move in with complete confidence
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 bg-primary-light/30 text-primary px-4 py-2 rounded-full font-semibold text-sm mb-4">
+                    <i class="fas fa-heart"></i> Success Stories
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-extrabold text-dark mb-4">
+                    What Our Users Say
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Real experiences from students who found their perfect living space
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all border border-gray-100 relative">
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-5xl text-primary-light/50"></i>
+                    <div class="flex gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                    </div>
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-2xl mb-6 shadow-lg">
+                        A
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        "Honestly, RoomieJoin ne meri life easy bana di. I was so worried about ending up with random roommates, but yahan pe sab kuch clear tha—roommate ka lifestyle, sleep schedule, even if they smoke or not. It saved me from a bad match. Highly recommended!"
+                    </p>
+                    <div>
+                        <div class="font-bold text-dark">Areeba Khan</div>
+                        <div class="text-primary text-sm font-medium">LUMS Student, Lahore</div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all border border-gray-100 relative">
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-5xl text-primary-light/50"></i>
+                    <div class="flex gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                    </div>
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-2xl mb-6 shadow-lg">
+                        S
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                       "Mujhe pehlay lagta tha ke online platforms pe time waste hota hai, but RoomieJoin changed my mind. I listed my portion, and within 4 days, fully booked! Payment bhi secure mil gayi through the app. I'm impressed."
+                    </p>
+                    <div>
+                        <div class="font-bold text-dark">Mrs. Rafiq</div>
+                        <div class="text-primary text-sm font-medium">Property Owner, Lahore</div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all border border-gray-100 relative">
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-5xl text-primary-light/50"></i>
+                    <div class="flex gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                        <i class="fas fa-star text-yellow-500"></i>
+                    </div>
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-2xl mb-6 shadow-lg">
+                        F
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        "Gender-based filtering feature bohat achi hai. Mujhe safe aur comfortable accommodation mila with like-minded female students. Thank you RoomieJoin!"
+                    </p>
+                    <div>
+                        <div class="font-bold text-dark">Fatima Siddiqui</div>
+                        <div class="text-primary text-sm font-medium">KU Student, Karachi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute -top-1/2 -right-1/4 w-96 h-96 bg-white opacity-10 rounded-full animate-float"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center text-white">
+                <h2 class="font-display text-4xl md:text-5xl font-extrabold mb-4">
+                    Ready to Find Your Perfect Living Space?
+                </h2>
+                <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+                    Join thousands of Pakistani students who have found their ideal rooms through RoomieJoin
+                </p>
+                <a href="/signup" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary rounded-2xl font-semibold text-lg btn-shadow hover:-translate-y-1 transition-all">
+                    <i class="fas fa-rocket"></i>
+                    Start Your Journey Today
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-20 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+                <!-- Brand Column -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-home text-2xl"></i>
+                        <span class="font-display font-extrabold text-2xl">RoomieJoin</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Pakistan's most trusted platform for students to find verified rooms and compatible roommates. Making student accommodation safe, easy, and affordable.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:gradient-bg transition-all hover:-translate-y-1">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://x.com/roomiejoin" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:gradient-bg transition-all hover:-translate-y-1">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/roomiejoin/" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:gradient-bg transition-all hover:-translate-y-1">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:gradient-bg transition-all hover:-translate-y-1">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UC-j8FoZ3yaVbjeDjxkax6cg" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:gradient-bg transition-all hover:-translate-y-1">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold text-lg mb-4">Quick Links</h5>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="{{ url_for('explore_rooms') }}" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-angle-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                Find Rooms
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/login" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-angle-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                List Your Room
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/login" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-angle-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                Student Login
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/signup" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-angle-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                Join Now
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h5 class="font-bold text-lg mb-4">Support</h5>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="/contact" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-angle-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                Contact Us
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/faq" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-angle-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                FAQs
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/privacy" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-angle-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                Privacy Policy
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/terms" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 group">
+                                <i class="fas fa-angle-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                Terms of Service
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h5 class="font-bold text-lg mb-4">Get in Touch</h5>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-primary"></i>
+                            info@roomiejoin.com
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-primary"></i>
+                            +92 310-4548451
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                            Lahore, Pakistan
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>
+                    &copy; 2025 RoomieJoin. Made with 
+                    <i class="fas fa-heart text-pink-500 animate-heartbeat"></i> 
+                    in Pakistan by Shaffy. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Navbar Shadow on Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Stats Counter Animation
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.target.classList.contains('stats-card')) {
+                    const counter = entry.target.querySelector('[data-count]');
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    const increment = target / 100;
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        if (current < target) {
+                            current += increment;
+                            counter.textContent = Math.ceil(current).toLocaleString() + '+';
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target.toLocaleString() + '+';
+                        }
+                    };
+                    
+                    updateCounter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all stats cards
+        document.querySelectorAll('.stats-card').forEach(card => {
+            observer.observe(card);
+        });
+        
+        // Add animation classes on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.animate-fade-in, .animate-slide-up');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                
+                if (elementTop < window.innerHeight && elementBottom > 0) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Helper Form Functionality
+        document.getElementById('helperForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const question = this.question.value.trim();
+            const answerDiv = document.getElementById('helperAnswer');
+            
+            if (!question) return;
+            
+            // Show loading state
+            answerDiv.classList.remove('hidden');
+            answerDiv.innerHTML = '<div class="flex items-center gap-2"><i class="fas fa-spinner fa-spin text-primary"></i> <span>Thinking...</span></div>';
+            
+            try {
+                const res = await fetch('/helper-question', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({question})
+                });
+                
+                const data = await res.json();
+                
+                if (data.answer) {
+                    answerDiv.innerHTML = `<div class="flex items-start gap-2"><i class="fas fa-robot text-primary mt-1"></i><div>${data.answer}</div></div>`;
+                } else {
+                    answerDiv.innerHTML = '<div class="text-red-500">Sorry, I couldn\'t process your question. Please try again.</div>';
+                }
+            } catch (error) {
+                answerDiv.innerHTML = '<div class="text-red-500">Sorry, there was an error processing your question. Please try again later.</div>';
+            }
+            
+            // Clear the input
+            this.question.value = '';
+        });
+    </script>
+</body>
+</html>

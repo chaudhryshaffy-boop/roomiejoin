@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings - RoomieConnect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: white;
+    }
+    
+    /* Navbar gradient */
+    .navbar-gradient {
+      background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+    }
+    
+    /* Button gradient and shadow */
+    .btn-gradient {
+      background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+      box-shadow: 0 4px 6px -1px rgba(94, 163, 202, 0.2), 0 2px 4px -1px rgba(94, 163, 202, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, #A5BECF 0%, #4A92B8 100%);
+      box-shadow: 0 6px 10px -1px rgba(94, 163, 202, 0.3), 0 4px 6px -1px rgba(94, 163, 202, 0.15);
+      transform: translateY(-1px);
+    }
+    
+    /* Back button style */
+    .btn-back {
+      background: linear-gradient(135deg, #B6CDDB 0%, #5EA3CA 100%);
+      box-shadow: 0 2px 4px -1px rgba(94, 163, 202, 0.2);
+      border: none;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-back:hover {
+      background: linear-gradient(135deg, #A5BECF 0%, #4A92B8 100%);
+      box-shadow: 0 4px 6px -1px rgba(94, 163, 202, 0.3);
+      transform: translateY(-1px);
+    }
+    
+    /* Card hover effect */
+    .card-hover {
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    /* Status badges with updated colors */
+    .status-pending { 
+      background: linear-gradient(135deg, #fef3c7, #fed7aa);
+      color: #92400e;
+      box-shadow: 0 2px 4px -1px rgba(146, 64, 14, 0.1);
+    }
+    
+    .status-approved { 
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      color: #065f46;
+      box-shadow: 0 2px 4px -1px rgba(6, 95, 70, 0.1);
+    }
+    
+    .status-rejected { 
+      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      color: #991b1b;
+      box-shadow: 0 2px 4px -1px rgba(153, 27, 27, 0.1);
+    }
+    
+    /* Icon containers with theme colors */
+    .icon-container {
+      background: linear-gradient(135deg, rgba(182, 205, 219, 0.3) 0%, rgba(94, 163, 202, 0.3) 100%);
+    }
+    
+    /* Title gradient */
+    .title-gradient {
+      background: linear-gradient(135deg, #5EA3CA 0%, #B6CDDB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Header -->
+ <nav class="navbar-gradient shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Logo & Brand -->
+      <div class="flex items-center">
+        <a href="/" class="flex items-center space-x-2">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="h-10 w-10 object-contain">
+          <span class="font-display font-extrabold text-2xl text-white">RoomieJoin</span>
+        </a>
+      </div>      
+    </div>
+  </div>
+</nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Back Button -->
+    <div class="mb-8">
+      <a href="{{ url_for('student_dashboard') }}" class="inline-flex items-center space-x-2 btn-back text-white px-4 py-2 rounded-lg font-medium hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        <span>Back to Dashboard</span>
+      </a>
+    </div>
+
+    <!-- Page Title -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        My <span class="title-gradient">Bookings</span>
+      </h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Track your room booking requests and their status
+      </p>
+    </div>
+
+    <!-- Bookings List -->
+    {% if bookings %}
+      <div class="grid gap-6 md:gap-8">
+        {% for booking in bookings %}
+          <div class="bg-white rounded-2xl card-hover overflow-hidden border border-gray-100">
+            <div class="p-6 md:p-8">
+              <!-- Booking Header -->
+              <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                <div class="mb-4 md:mb-0">
+                  <h3 class="text-xl font-bold text-gray-900">Booking #{{ booking.id }}</h3>
+                </div>
+                <div class="status-{{ booking.status|lower }} px-4 py-2 rounded-full text-sm font-semibold uppercase tracking-wide self-start md:self-center">
+                  {{ booking.status|capitalize }}
+                </div>
+              </div>
+
+              <!-- Booking Details -->
+              <div class="grid md:grid-cols-3 gap-6 mb-6">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 icon-container rounded-lg flex items-center justify-center">
+                    <span class="text-lg">🏠</span>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-500 font-medium">Room ID</p>
+                    <p class="text-gray-900 font-semibold">{{ booking.room_id }}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 icon-container rounded-lg flex items-center justify-center">
+                    <span class="text-lg">📅</span>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-500 font-medium">Date</p>
+                    <p class="text-gray-900 font-semibold">{{ booking.created_at or "N/A" }}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 icon-container rounded-lg flex items-center justify-center">
+                    <span class="text-lg">💬</span>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-500 font-medium">Message</p>
+                    <p class="text-gray-900 font-semibold">{{ booking.message or "No message" }}</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Button -->
+              <div class="flex justify-end">
+                <a href="/room/{{ booking.room_id }}" class="inline-flex items-center space-x-2 btn-gradient text-white px-6 py-3 rounded-lg font-medium">
+                  <span>👁️</span>
+                  <span>View Room</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <!-- No Bookings State -->
+      <div class="text-center py-16">
+        <div class="bg-white rounded-2xl shadow-lg p-12 max-w-md mx-auto border border-gray-100">
+          <div class="w-24 h-24 icon-container rounded-full flex items-center justify-center mx-auto mb-6">
+            <span class="text-4xl">📋</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">No Bookings Yet</h3>
+          <p class="text-gray-600 mb-8">You haven't made any booking requests yet.</p>
+          <button class="btn-gradient text-white px-6 py-3 rounded-lg font-medium">
+            Find a Room
+          </button>
+        </div>
+      </div>
+    {% endif %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="navbar-gradient mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="text-center">
+        <p class="text-white text-sm">&copy; 2024 RoomieConnect. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
